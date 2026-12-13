@@ -1,3 +1,14 @@
+# Numenor fork
+
+These instructions take precedence over the upstream defaults below for Numenor work.
+
+- Keep `dev` an exact mirror of upstream OpenCode's `dev`. Only fast-forward it from upstream. Integrate upstream updates into `numenor`.
+- Base Numenor branches and worktrees on `origin/numenor`. Target PRs at `numenor` and diff against it. For stacked PRs, use the preceding branch as the base and diff against it.
+- When simplifying the UI for non-coders, use the shared `simplifiedUI` flag to hide controls in the presentation layer. Keep the underlying functionality available to advanced users with the flag off. Verify both states.
+- Keep each PR focused on one change. Add one line to [NUMENOR.md](NUMENOR.md) with the PR title and a short description of what changed. Explain why in the commit body, including what to preserve if upstream changes the same code. Keep that rationale when squashing.
+
+## Upstream OpenCode instructions
+
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client` (it also regenerates the Rust client's API files in `packages/cli-rs`, which needs `rustfmt`). Do not edit generated client files directly.
 - Keep `@opencode/ai` (`packages/ai`) and `opencode-ai` (`packages/ai-rs`) in sync at all times; see `packages/ai/AGENTS.md` and `packages/ai-rs/AGENTS.md`.
 - Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.
