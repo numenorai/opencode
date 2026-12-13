@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # sign-desktop-macos.sh <out dir> <app tarball>...: signs each unsigned .app inside-out with hardened runtime,
 # notarizes them in one submission, staples them, and only then builds opencode-desktop-mac-<arch>.{zip,dmg,app.tar.gz}
-# from the stapled apps. Dry runs sign ad-hoc and skip notarization. Dev and beta trade larger files for faster
-# packaging (zip and dmg at zlib level 1) and skip the .app.tar.gz, which only the retired Tauri updater feed read.
+# from the stapled apps. Dry runs sign ad-hoc, relax library validation so the app still launches, and skip
+# notarization. Dev and beta trade larger files for faster packaging (zip and dmg at zlib level 1) and skip the
+# .app.tar.gz, which only the retired Tauri updater feed read.
 # Notarization reads APPLE_NOTARY_KEY (the .p8 contents), APPLE_NOTARY_KEY_ID and APPLE_NOTARY_ISSUER_ID.
 . "$(dirname "$0")/lib.sh"
 
@@ -11,6 +12,7 @@ shift
 mkdir -p "$out"
 apps=$(mktemp -d)
 identity=- timestamp=--timestamp=none
+desktop_entitlements=$release_dir/entitlements/desktop.plist
 zip_level=() dmg_level=() preview=false
 case "$OPENCODE_CHANNEL" in dev | beta) preview=true ;; esac
 if [ "$preview" = true ]; then zip_level=(--zlibCompressionLevel 1) dmg_level=(-imagekey zlib-level=1); fi
@@ -18,6 +20,17 @@ if ! dry_run; then
   identity=$(security find-identity -v -p codesigning build.keychain | sed -n 's/.*"\(Developer ID Application:.*\)"/\1/p' | head -n 1)
   [ -n "$identity" ] || die "Developer ID Application identity not found"
   timestamp=--timestamp
+else
+  # An ad-hoc signature carries no Team ID, and the hardened runtime turns on library validation, which
+  # requires a loaded library's team to match the process's. Absent does not match absent, so dyld refuses
+  # to map Electron Framework and the app dies at launch with "different Team IDs" before any of its code
+  # runs. One Developer ID signs every binary in a release, which is why only dry runs need this. The
+  # variant is derived from the real entitlements so the two cannot drift; opencode-cli already has the
+  # key. PlistBuddy, not `plutil -insert`, because plutil reads the dots in the key as a key path.
+  desktop_entitlements=$(mktemp)
+  cp "$release_dir/entitlements/desktop.plist" "$desktop_entitlements"
+  /usr/libexec/PlistBuddy -c "Add :com.apple.security.cs.disable-library-validation bool true" \
+    "$desktop_entitlements" > /dev/null
 fi
 sign() {
   codesign --force "$timestamp" --options runtime --entitlements "$2" --sign "$identity" "$1"
@@ -48,13 +61,13 @@ for tarball in "$@"; do
   echo "Signing $(wc -l < "$list" | tr -d ' ') items in $app"
   while IFS= read -r item; do
     if [ "$item" = "$app/Contents/Resources/opencode-cli" ]; then
-      # The bundled Bun CLI loads bun-pty's native library; Electron and its helpers do not need this exception.
+      # The bundled Bun CLI loads bun-pty's native library; a release's Electron and helpers do not need it.
       sign "$item" "$release_dir/entitlements/desktop-cli.plist"
     else
-      sign "$item" "$release_dir/entitlements/desktop.plist"
+      sign "$item" "$desktop_entitlements"
     fi
   done < "$list"
-  sign "$app" "$release_dir/entitlements/desktop.plist"
+  sign "$app" "$desktop_entitlements"
   codesign --verify --deep --strict --verbose=2 "$app"
 done
 

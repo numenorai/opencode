@@ -34,6 +34,26 @@ downloads the published dev CLI, `beta` downloads the beta CLI, and `prod`/`late
 `bun dev` is separate from packaging: it uses local renderer/server mode, the dev app identity, and the CLI source by
 default. `bun dev --download-server <version>` instead downloads that CLI version for local development.
 
+## Local installable build
+
+`pack` leaves an unsigned `.app` tarball, which macOS will not launch. `bun run dmg` from the repository root takes it
+the rest of the way: it builds this checkout's CLI, builds and packs the app, then runs the release signing script as a
+dry run, which signs ad-hoc, skips notarization and writes `opencode-desktop-mac-<arch>.{zip,dmg}` to `dist/desktop`.
+
+```bash
+bun run dmg                                  # host architecture, dev channel
+OPENCODE_TARGET=darwin-x64 bun run dmg       # cross-build for Intel
+bun run dmg --skip-cli                       # reuse whatever packages/cli/dist already holds
+```
+
+It prints the bundled CLI's version before packing. Check it: without a CLI in `packages/cli/dist` the `dev` channel
+quietly bundles the published one rather than yours.
+
+The DMG is not notarized, so Gatekeeper rejects it anywhere it is downloaded. It launches on the machine that built it,
+because a locally created DMG is never quarantined. Ad-hoc signing is also why the dry run relaxes library validation:
+an ad-hoc signature has no Team ID, and the hardened runtime otherwise refuses to load `Electron Framework` into the
+app at all.
+
 ## Beta channel
 
 Every push to the `beta` branch publishes OpenCode Beta (`ai.opencode.desktop.beta`) as version `0.0.0-beta-<run>` to
