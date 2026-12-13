@@ -110,6 +110,9 @@ export default [
           },
         },
         define: {
+          "import.meta.env.NUMENOR_DEFAULT_UI": JSON.stringify(
+            process.env.VITE_OPENCODE_TEST_FIXTURES === "1" ? "full" : "simple",
+          ),
           "import.meta.env.VITE_OPENCODE_CHANNEL": JSON.stringify(channel),
         },
         worker: {

@@ -1,5 +1,21 @@
 # Numenor changes
 
+## Simplified UI
+
+Quit the desktop dev app and run one of these commands from the repository root.
+
+| Mode | Command |
+| --- | --- |
+| Simplified (default) | `bun run dev:desktop` |
+| Full | `VITE_NUMENOR_UI=full bun run dev:desktop` |
+
+Vite reads `VITE_NUMENOR_UI` at startup or build time. The desktop and web apps default to `simple`. Lab and end-to-end fixtures default to `full` for upstream tests. Set `VITE_NUMENOR_UI=simple` to preview the simplified controls in Lab.
+
+Use `simplifiedUI` from [the Numenor runtime module](packages/app/src/runtime/numenor.ts) to gate presentation changes.
+
+## Change index
+
 Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD` to read the rationale and patch for the commit that stopped the rebase.
 
 - **docs: document Numenor fork conventions** — Added branch, simplified UI, change tracking, and desktop dev loop guidance to [AGENTS.md](AGENTS.md).
+- **feat(app): add the Numenor simplified UI flag** — Added a shared flag controlled by `VITE_NUMENOR_UI`.
