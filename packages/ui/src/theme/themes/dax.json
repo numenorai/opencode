@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Dax",
+  "id": "dax",
+  "light": {
+    "palette": {
+      "neutral": "#F5F2EE",
+      "ink": "#1A1614",
+      "primary": "#BC2526",
+      "accent": "#BC2526",
+      "interactive": "#BC2526",
+      "success": "#1F8A5B",
+      "warning": "#A65A17",
+      "error": "#BC2526",
+      "info": "#256D85"
+    },
+    "v2Overrides": {
+      "v2-grey-50": "#F5F2EE",
+      "v2-grey-100": "#ECE7E0",
+      "v2-grey-400": "#CFC6BC",
+      "v2-blue-600": "#BC2526"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#1A1614",
+      "ink": "#F5F2EE",
+      "primary": "#BC2526",
+      "accent": "#BC2526",
+      "interactive": "#BC2526",
+      "success": "#1F8A5B",
+      "warning": "#D18C42",
+      "error": "#BC2526",
+      "info": "#77BECF"
+    },
+    "v2Overrides": {
+      "v2-grey-1000": "#26201D",
+      "v2-grey-1100": "#1A1614",
+      "v2-grey-1200": "#0A0A0A",
+      "v2-blue-600": "#BC2526"
+    }
+  }
+}

@@ -88,6 +88,7 @@ const names = new Map(
     cobalt2: "Cobalt2",
     cursor: "Cursor",
     cyberdream: "Cyberdream",
+    dax: "Dax",
     dracula: "Dracula",
     dune: "Dune",
     eink: "E-Ink",

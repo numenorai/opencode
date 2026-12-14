@@ -352,7 +352,7 @@
 }
 
 .settings-about-wordmark {
-  width: 178px;
+  width: auto;
   height: 32px;
   flex-shrink: 0;
   opacity: 0.2;
