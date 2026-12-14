@@ -4,6 +4,8 @@ These instructions take precedence over the upstream defaults below for Numenor 
 
 - Keep `dev` an exact mirror of upstream OpenCode's `dev`. Only fast-forward it from upstream. Integrate upstream updates into `numenor`.
 - Base Numenor branches and worktrees on `origin/numenor`. Target PRs at `numenor` and diff against it. For stacked PRs, use the preceding branch as the base and diff against it.
+- To run the desktop app, use `bun run dev:desktop` from the repository root. It builds the renderer and server from source, clones a locked dev profile, and reuses a cached Electron bundle at `packages/desktop/node_modules/.cache/opencode-dev` that is signed once, so its code identity stays stable across runs.
+- Do not build or install a packaged `.app` or DMG to test a change. A local build is ad-hoc signed and shares the `ai.opencode.desktop.dev` bundle ID with the dev bundle, so every rebuild changes the code identity macOS recorded: it discards the file-access grants and the keychain entry and prompts for them again. Only a Developer ID signature keeps those across rebuilds.
 - When simplifying the UI for non-coders, use the shared `simplifiedUI` flag to hide controls in the presentation layer. Keep the underlying functionality available to advanced users with the flag off. Verify both states.
 - Keep each PR focused on one change. Add one line to [NUMENOR.md](NUMENOR.md) with the PR title and a short description of what changed. Explain why in the commit body, including what to preserve if upstream changes the same code. Keep that rationale when squashing.
 
