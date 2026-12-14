@@ -21,3 +21,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): add the Numenor simplified UI flag** — Added a shared flag controlled by `VITE_NUMENOR_UI`.
 - **feat(app): hide model controls in the simplified composer** — Hid the model, reasoning effort, and speed selectors for the single-model setup.
 - **feat(app): hide shell shortcuts in the simplified composer** — Hid Shell command in the + menu and touch toolbar. Typing `!` still opens shell mode.
+- **feat(app): hide the Build/Plan picker in the simplified composer** — Hid the agent dropdown on desktop and touch screens.
