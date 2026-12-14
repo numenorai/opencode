@@ -24,6 +24,7 @@ import { IconButton } from "@opencode/ui/icon-button"
 import { Loader } from "@opencode/ui/loader"
 import { ProviderModelIcon } from "@/providers/models/provider-group"
 import { usePlatform } from "@/runtime/platform/platform"
+import { simplifiedUI } from "@/runtime/numenor"
 import { useI18n } from "@opencode/ui/context/i18n"
 import { Button } from "@opencode/ui/button"
 import { Keybind } from "@opencode/ui/keybind"
@@ -1249,9 +1250,11 @@ function ComposerEditorAddMenu(props: {
             <Menu.Item onSelect={props.onContext} shortcut="@">
               {props.contextLabel}
             </Menu.Item>
-            <Menu.Item onSelect={props.onShell} shortcut="!">
-              {props.shellLabel}
-            </Menu.Item>
+            <Show when={!simplifiedUI}>
+              <Menu.Item onSelect={props.onShell} shortcut="!">
+                {props.shellLabel}
+              </Menu.Item>
+            </Show>
           </Menu.Content>
         </Menu.Portal>
       </Menu>
@@ -1919,13 +1922,13 @@ function ComposerEditorTouchBar(props: { controller: ComposerEditorModel; docked
           onClick={props.controller.attach}
         />
         <For
-          each={
+          each={(
             [
               { action: "composer-commands", glyph: "/", label: "ui.promptInput.commands", run: "openCommands" },
               { action: "composer-context", glyph: "@", label: "ui.promptInput.context", run: "openContext" },
               { action: "composer-shell", glyph: "!", label: "ui.promptInput.shell", run: "openShell" },
             ] as const
-          }
+          ).filter((key) => !simplifiedUI || key.run !== "openShell")}
         >
           {(key) => (
             <IconButton
