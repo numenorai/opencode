@@ -19,3 +19,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 
 - **docs: document Numenor fork conventions** — Added branch, simplified UI, change tracking, and desktop dev loop guidance to [AGENTS.md](AGENTS.md).
 - **feat(app): add the Numenor simplified UI flag** — Added a shared flag controlled by `VITE_NUMENOR_UI`.
+- **feat(app): hide model controls in the simplified composer** — Hid the model, reasoning effort, and speed selectors for the single-model setup.

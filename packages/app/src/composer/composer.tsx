@@ -15,6 +15,7 @@ import { ModelPresetControl } from "@/providers/models/preset-menu"
 import { useSettings } from "@/settings/model"
 import { formatKeybind, useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
+import { simplifiedUI } from "@/runtime/numenor"
 import { useUsageFormat } from "@/usage/format"
 import type { ModelBadge } from "@/usage/limits"
 import { composerSecrets, secretScopeKey } from "@/secrets/composer-secret-state"
@@ -93,7 +94,7 @@ export function Composer(props: {
         borderUnderlay={props.borderUnderlay}
         readOnly={props.readOnly}
         class={props.class}
-        modelControlsVisible={!props.model.model.loading || !!props.model.model.preview}
+        modelControlsVisible={!simplifiedUI && (!props.model.model.loading || !!props.model.model.preview)}
         modelControlTunes={presetMenu()}
         attachKeybind={command.keybindParts("file.attach")}
         attachShortcut={command.keybind("file.attach")}
