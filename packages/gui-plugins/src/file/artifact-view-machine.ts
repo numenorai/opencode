@@ -38,7 +38,7 @@ export type ArtifactViewerEvent =
 const EMPTY_INFO: ArtifactInfo = Object.freeze({})
 
 /** Kinds that render a preview from their text and can toggle back to highlighted source. */
-const previewableKinds: readonly ArtifactKind[] = ["svg", "html", "markdown", "mermaid", "table"]
+const previewableKinds: readonly ArtifactKind[] = ["svg", "html", "markdown", "mermaid", "table", "pls"]
 
 export function createArtifactViewerState(content: FileContent): ArtifactViewerState {
   return { status: "preview", content, info: EMPTY_INFO }

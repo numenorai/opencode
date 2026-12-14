@@ -14,6 +14,10 @@ export type ArtifactKind =
   | "spreadsheet"
   | "presentation"
   | "text"
+  | "pls"
+
+/** Numenor: a Prolog spreadsheet. The file view draws none itself; a plugin's viewer lists the `pls` kind. */
+const plsMime = "application/vnd.numenor.pls"
 
 const officeKinds = new Map<string, ArtifactKind>([
   ["application/vnd.openxmlformats-officedocument.wordprocessingml.document", "document"],
@@ -66,6 +70,7 @@ const mimes = new Map([
   ["docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
   ["xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],
   ["pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"],
+  ["pls", plsMime],
 ])
 
 function artifactExtension(path: string) {
@@ -91,5 +96,6 @@ export function artifactKind(path: string): ArtifactKind {
   if (mime.startsWith("image/")) return "image"
   if (mime.startsWith("audio/")) return "audio"
   if (mime.startsWith("font/")) return "font"
+  if (mime === plsMime) return "pls"
   return officeKinds.get(mime) ?? "video"
 }

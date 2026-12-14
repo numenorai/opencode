@@ -99,7 +99,15 @@ export default function ArtifactView(props: {
   // HTML opens in the browser pane on the desktop, so the file tab keeps its source.
   const sourceOnly = () => !!ctx.desktop && kind() === "html"
 
-  const fixedMode = createMemo(() => (sourceOnly() ? "source" : fixedArtifactMode(props.path, props.content)))
+  // Numenor: a workbook's text previews only in a plugin's viewer, so with none loaded the file tab keeps its source.
+  const unviewed = () =>
+    kind() === "pls" &&
+    props.content.type === "text" &&
+    !ctx.list(FileViewer).some((item) => item.kinds.includes("pls"))
+
+  const fixedMode = createMemo(() =>
+    sourceOnly() || unviewed() ? "source" : fixedArtifactMode(props.path, props.content),
+  )
 
   const mode = () => fixedMode() ?? selectArtifactMode(viewerState(), props.content)
 

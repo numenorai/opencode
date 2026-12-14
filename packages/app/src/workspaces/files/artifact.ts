@@ -67,6 +67,9 @@ export function fileContentFromBytes(path: string, bytes: Uint8Array): FileConte
     return { type: "binary", content: "", bytes, mimeType }
   }
 
+  // Numenor: a workbook is Prolog text or a zip package. The package keeps its bytes for a plugin's viewer.
+  if (kind === "pls" && isBinaryBytes(bytes)) return { type: "binary", content: "", bytes, mimeType }
+
   // Unknown binaries keep no bytes: the viewer only shows a placeholder for them.
   if (kind === "text" && isBinaryBytes(bytes)) return { type: "binary", content: "", size: bytes.length }
 
