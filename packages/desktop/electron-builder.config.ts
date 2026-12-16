@@ -210,7 +210,7 @@ const getBase = (appId: string): Configuration => {
     },
     protocols: {
       name: "OpenCode",
-      schemes: ["opencode"],
+      schemes: ["opencode", "ai.numenor.orb"],
     },
     win: {
       icon: `resources/icons/icon.ico`,
@@ -269,7 +269,7 @@ export function getConfig() {
         ...base,
         appId,
         productName: "OpenCode Beta",
-        protocols: { name: "OpenCode Beta", schemes: ["opencode"] },
+        protocols: { name: "OpenCode Beta", schemes: ["opencode", "ai.numenor.orb"] },
         publish: updateFeed("beta"),
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
@@ -284,7 +284,7 @@ export function getConfig() {
         ...base,
         appId,
         productName: "OpenCode",
-        protocols: { name: "OpenCode", schemes: ["opencode"] },
+        protocols: { name: "OpenCode", schemes: ["opencode", "ai.numenor.orb"] },
         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
         mac: { ...base.mac, icon: "resources/icons/icon.icon" },

@@ -149,6 +149,9 @@ const runtime = Layer.effect(
 
     const openUrl = (event: Event, url: string) => {
       event.preventDefault()
+
+      // The Orb plugin takes its own sign-in links. They hold a one-time code, so they stay out of the log.
+      if (!deepLinkArguments([url]).length) return
       runFork(Effect.logInfo("deep link received via open-url", { url }))
       deepLinks.receive([url])
     }

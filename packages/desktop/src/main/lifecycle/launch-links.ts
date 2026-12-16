@@ -8,7 +8,7 @@ const pending: string[] = []
 
 const early = (event: Event, url: string) => {
   event.preventDefault()
-  pending.push(url)
+  pending.push(...deepLinkArguments([url]))
 }
 
 export function captureLaunchLinks() {

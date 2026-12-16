@@ -34,6 +34,8 @@ export async function prepareDevElectron() {
   await $`plutil -replace CFBundleIdentifier -string ai.opencode.desktop.dev ${plist}`
   await $`plutil -insert NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac -bool true ${plist}`
   await Bun.write(join(bundle, "Contents/Resources/electron.icns"), icon)
+  const links = JSON.stringify([{ CFBundleURLName: "Orb", CFBundleURLSchemes: ["ai.numenor.orb"] }])
+  await $`plutil -insert CFBundleURLTypes -json ${links} ${plist}`
   // Changing the bundle resources invalidates Electron's signature.
   await $`codesign --force --deep --sign - ${bundle}`
   await Bun.write(join(root, "ready"), "")
