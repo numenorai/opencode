@@ -23,3 +23,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): hide shell shortcuts in the simplified composer** — Hid Shell command in the + menu and touch toolbar. Typing `!` still opens shell mode.
 - **feat(app): hide the Build/Plan picker in the simplified composer** — Hid the agent dropdown on desktop and touch screens.
 - **fix(build): declare `@types/node` where packages typecheck core and util** — Added the missing dev dependency to the nine packages whose typecheck reads `@opencode/core`/`@opencode/util` source, unbreaking `bun run check`.
+- **feat(plugin): support custom file editors**. Plugins can edit workspace files by extension in ordinary file tabs, keeping the original path for file operations.

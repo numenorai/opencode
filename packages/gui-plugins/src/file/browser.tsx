@@ -27,6 +27,8 @@ import {
   type PanelTab,
   type SessionScreen,
 } from "@opencode/plugin/gui"
+import { FileEditor } from "@opencode/plugin/gui/file"
+import { editorFor } from "./editor"
 import { current, useShared } from "./context"
 import SessionFileList, { applyFileListKeyDown } from "./list"
 import OpenInAppButton, { useOpenInApp } from "./open-in-app"
@@ -374,13 +376,14 @@ function SessionFileViews(props: {
   return (
     <Show when={scope()} keyed>
       {(scope) => {
-        const offices = createMemo(() =>
+        const retained = createMemo(() =>
           panel.open().filter((id) => {
             if (!isFileTab(id)) return false
 
-            const kind = artifactKind(fileTabPath(scope.screen.file, id))
+            const path = fileTabPath(scope.screen.file, id)
+            const kind = artifactKind(path)
 
-            return kind === "document" || kind === "spreadsheet" || kind === "presentation"
+            return kind === "document" || kind === "spreadsheet" || kind === "presentation" || !!editorFor(path, ctx.list(FileEditor))
           }),
         )
 
@@ -389,7 +392,7 @@ function SessionFileViews(props: {
         const other = () => {
           const id = selected()
 
-          return id && !offices().includes(id) ? id : undefined
+          return id && !retained().includes(id) ? id : undefined
         }
 
         return (
@@ -406,7 +409,7 @@ function SessionFileViews(props: {
             <Show when={other()} keyed>
               {(id) => <SessionFileView session={props.session} screen={props.screen} id={id} />}
             </Show>
-            <For each={offices()}>
+            <For each={retained()}>
               {(id) => {
                 // Selection history belongs to this open tab; closing it disposes the viewer and its worker.
                 const visited = createMemo((previous) => previous || selected() === id, false)

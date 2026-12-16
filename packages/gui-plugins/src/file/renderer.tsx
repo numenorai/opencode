@@ -43,6 +43,7 @@ import {
   type ArrivalGuardEvent,
 } from "./arrival-guard-machine"
 import {
+  FileEditor,
   FileTree,
   OpenInApp,
   type FileListProps,
@@ -50,6 +51,7 @@ import {
   type OpenInAppProps,
 } from "@opencode/plugin/gui/file"
 import type File from "./index"
+import { editorFor } from "./editor"
 import { FileVisual } from "./label"
 import {
   createLinkExistsState,
@@ -293,9 +295,9 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
     if (tab === "append" && layout.state(key(files, address), session) !== "visible") setUnseen(`${session.key}\n${fileTabId(files, address)}`, true)
 
     // The selection changes what is under the person's pointer without a press of theirs.
-    if (unprompted && tab === "select" && layout.state(key(files, address), session) !== "visible")
+    if (unprompted && (tab === "open" || tab === "select") && layout.state(key(files, address), session) !== "visible")
       dispatchArrival({ type: "arrived", key: `${session.key}\n${fileTabId(files, address)}` })
-    openSource(session, address, tab ? { tab, background: true } : undefined)
+    openSource(session, address, tab ? { tab, background: tab !== "open" } : undefined)
   } })
 
   const open = (session: MountedSession, path: string, options?: OpenOptions) => {
@@ -467,16 +469,17 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
   const fileTab = (files: Files, id: string): BuiltinPanelTab => {
     const path = () => fileTabPath(files, id)
     const missing = () => files.missing(path())
+    const title = () => editorFor(path(), ctx.list(FileEditor))?.title ?? getFilename(path())
 
     return {
       id,
       get title() {
-        const name = getFilename(path())
+        const name = title()
 
         return missing() ? ctx.t("tab.notFound", { name }) : name
       },
       label: (state) => <>
-        <FileVisual path={path()} temporary={state.preview} notFound={missing()} />
+        <FileVisual path={path()} name={title()} temporary={state.preview} notFound={missing()} />
         <Show when={unseen[`${state.session.key}\n${id}`]}>
           <span role="img" aria-label={ctx.t("tab.activity")} class="ms-1 size-1.5 shrink-0 rounded-full bg-v2-state-fg-info" />
         </Show>

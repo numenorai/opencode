@@ -6,5 +6,5 @@ import { Contract, type MountedSession } from "@opencode/plugin/gui"
  * the person can see it, so a press already on its way to what the pane showed lands on nothing.
  */
 export const FileSource = Contract.define<{
-  open(session: MountedSession, path: string, tab?: "select" | "append", unprompted?: boolean): void
+  open(session: MountedSession, path: string, tab?: "open" | "select" | "append", unprompted?: boolean): void
 }, "file.source">("file.source")

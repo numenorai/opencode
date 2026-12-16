@@ -891,3 +891,7 @@ Your own plugin takes the same steps:
 7. **Register both entries** in `src/renderer.ts` and `src/main.ts`, as above. The graph matrix then boots the app with your plugin disabled.
 8. **Test it.** Unit-test pure logic beside the code. Prove what the user sees with a case in the area's keeper suite in `packages/app/e2e/regression/`.
 9. **Check it.** Run `bun run lint`, which includes `script/sdk-docs.ts`, then `bun run lint:changed`, and `bun typecheck` in `packages/gui-plugins` and `packages/plugin`.
+
+### File editors
+
+Register a bound component with `ctx.add(FileEditor, { extensions: [".board"], View: bindPlugin(Editor) })` from `@opencode/plugin/gui/file`. The first matching editor replaces the preview and owns its I/O. The component receives a workspace-relative path, the mounted session and a reactive visibility flag. Hide native embeds while invisible. Set `hideExtension` to shorten tab labels without changing file identity. Removing the editor restores the normal viewer.
