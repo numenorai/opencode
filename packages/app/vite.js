@@ -3,6 +3,7 @@ import { createRequire } from "node:module"
 import solidPlugin from "vite-plugin-solid"
 import tailwindcss from "@tailwindcss/vite"
 import { fileURLToPath } from "url"
+import { numenorClientAlias } from "./vite.numenor.js"
 
 const theme = fileURLToPath(new URL("./public/oc-theme-preload.js", import.meta.url))
 
@@ -102,6 +103,8 @@ export default [
       return {
         resolve: {
           alias: {
+            // Listed before "@" because the first matching alias wins.
+            ...numenorClientAlias(),
             "@": fileURLToPath(new URL("./src", import.meta.url)),
             // The font package imports its 33 MB Chinese, Japanese and Korean add-on on demand; the app does not ship it.
             "@betteroffice/fonts-cjk": fileURLToPath(
