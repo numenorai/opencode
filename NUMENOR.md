@@ -32,3 +32,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): show the app name as Dax in every language** — Added a list of app-name strings that show Dax in every language without editing the locale files.
 - **feat(app): select per-client values at build time** — Added a client file for per-client values, starting with the feedback link, selected by `VITE_NUMENOR_CLIENT`.
 - **feat(app): replace the Discord report link on the error page** — Replaced the Discord report sentence and icon on the error page with a Help & feedback link.
+- **feat(app): use the Numenor mark for favicons** — Replaced the shared favicon files with the Numenor N mark.
