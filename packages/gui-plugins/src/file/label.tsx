@@ -3,7 +3,7 @@ import { FileIcon } from "@opencode/ui/file-icon"
 import { getFilename } from "@opencode/util/path"
 
 /** A file tab's trigger content. The selected tab's icon colour comes from the tab CSS. */
-export function FileVisual(props: { path: string; temporary?: boolean; notFound?: boolean }): JSX.Element {
+export function FileVisual(props: { path: string; name?: string; temporary?: boolean; notFound?: boolean }): JSX.Element {
   return (
     <div class="flex items-center gap-x-2 min-w-0">
       <span class="relative inline-flex size-4 shrink-0">
@@ -15,7 +15,7 @@ export function FileVisual(props: { path: string; temporary?: boolean; notFound?
         classList={{ italic: props.temporary, "line-through": props.notFound }}
         data-file-not-found={props.notFound ? "" : undefined}
       >
-        {getFilename(props.path)}
+        {props.name ?? getFilename(props.path)}
       </span>
     </div>
   )

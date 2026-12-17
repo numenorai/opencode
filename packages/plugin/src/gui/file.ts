@@ -145,6 +145,8 @@ export interface FileEditorProps {
 export interface FileEditor {
   /** Filename extensions including the dot, matched case-insensitively. First matching editor wins. */
   readonly extensions: readonly string[]
+  /** Omit the extension from the tab label only. Defaults to false. */
+  readonly hideExtension?: boolean
   /** Bound with bindPlugin. The view stays mounted while switching between open file tabs. */
   readonly View: Component<FileEditorProps>
 }
