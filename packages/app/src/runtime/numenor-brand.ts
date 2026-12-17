@@ -17,6 +17,9 @@ export const appIDs = {
   prod: "ai.opencode.desktop",
 }
 
+// The macOS bundle `bun run dev:desktop` runs; its Dock name comes from the bundle, not `appNames.local`.
+export const devBundleName = "Dax-Opencode-Dev"
+
 export const localAppUserModelID = "ai.opencode.desktop.local"
 
 export const protocolScheme = "opencode"

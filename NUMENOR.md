@@ -28,3 +28,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(ui): offer only the Dax theme** — Removed the other bundled themes from the app without deleting their files, and moved saved choices of them to Dax.
 - **feat(desktop): name the packaged desktop app Dax** — Moved the per-channel product names into the brand file as Dax, Dax Beta and Dax Dev.
 - **refactor(desktop): declare app IDs and package names in the brand file** — Moved the app IDs, protocol scheme, rpm package names and artifact prefix into the brand file, with the same values.
+- **feat(desktop): name the local dev bundle Dax-Opencode-Dev** — Renamed the macOS bundle used by `bun run dev:desktop`; the next run re-signs it once.
