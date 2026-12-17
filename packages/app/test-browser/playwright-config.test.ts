@@ -68,6 +68,7 @@ test.each(modeCases.map((entry, index) => ({ ...entry, index })))("Playwright us
   expect(config.webServer.reuseExistingServer).toBe(!built)
   expect(config.webServer.env).toEqual({
     VITE_OPENCODE_TEST_FIXTURES: "1",
+    VITE_NUMENOR_CHANGELOG_URL: `http://${built ? "127.0.0.1:4321" : "127.0.0.2:4322"}/changelog.json`,
     VITE_OPENCODE_SERVER_HOST: built ? "127.0.0.1" : "127.0.0.2",
     VITE_OPENCODE_SERVER_PORT: built ? "4321" : "4322",
   })
