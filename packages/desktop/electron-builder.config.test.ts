@@ -23,6 +23,9 @@ function load(channel: string, target?: string): Configuration {
   const previous = process.env.OPENCODE_CHANNEL
   const previousTarget = process.env.OPENCODE_TARGET
   process.env.OPENCODE_CHANNEL = channel
+  const previousNumenor = [process.env.NUMENOR_UPDATE_URL, process.env.VITE_NUMENOR_CLIENT]
+  process.env.NUMENOR_UPDATE_URL = "https://api.dax.chat/files/dax"
+  delete process.env.VITE_NUMENOR_CLIENT
 
   if (target !== undefined) process.env.OPENCODE_TARGET = target
   else delete process.env.OPENCODE_TARGET
@@ -36,6 +39,11 @@ function load(channel: string, target?: string): Configuration {
     if (previous !== undefined) process.env.OPENCODE_CHANNEL = previous
 
     if (previousTarget !== undefined) process.env.OPENCODE_TARGET = previousTarget
+    delete process.env.NUMENOR_UPDATE_URL
+
+    if (previousNumenor[0] !== undefined) process.env.NUMENOR_UPDATE_URL = previousNumenor[0]
+
+    if (previousNumenor[1] !== undefined) process.env.VITE_NUMENOR_CLIENT = previousNumenor[1]
   }
 }
 
@@ -54,7 +62,7 @@ test.each(channels)("channel identity for $channel", ({ channel, appId, feed }) 
   // Every published channel updates from its own feed on the update service, one byte range per request.
   expect(config.publish).toEqual({
     provider: "generic",
-    url: `https://opencode.ai/update/api/${feed}/desktop/opencode/`,
+    url: `https://api.dax.chat/files/dax/default/${feed}/`,
     channel: "latest",
     useMultipleRangeRequest: false,
   })

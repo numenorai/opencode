@@ -25,6 +25,10 @@ const app = process.env.OPENCODE_DESKTOP_APP
 
 const flags = [`--${os}`, `--${cli.cpu}`, "--publish", "never", "--config", "electron-builder.config.ts"]
 
+if (!process.env.NUMENOR_UPDATE_URL) throw new Error("NUMENOR_UPDATE_URL must be set to the update feed base URL")
+
+if (!process.env.VITE_NUMENOR_CLIENT) throw new Error("VITE_NUMENOR_CLIENT must be set to the installer's client")
+
 process.chdir(dir)
 
 await rm("dist", { recursive: true, force: true })

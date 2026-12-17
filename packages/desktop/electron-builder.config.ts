@@ -50,7 +50,7 @@ const APP_IDS = appIDs
 function updateFeed(feed: "dev" | "beta" | "latest") {
   return {
     provider: "generic",
-    url: `https://opencode.ai/update/api/${feed}/desktop/opencode/`,
+    url: `${process.env.NUMENOR_UPDATE_URL}/${process.env.VITE_NUMENOR_CLIENT || "default"}/${feed}/`,
     channel: "latest",
     useMultipleRangeRequest: false,
   }
