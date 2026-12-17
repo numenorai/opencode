@@ -8,7 +8,7 @@ import { createLineCommentControllerV2 } from "@opencode/session-ui/v2/line-comm
 import { sampledChecksum } from "@opencode/util/encode"
 import { LineCommentOverflowIcon } from "@opencode/ui/line-comment"
 import { Menu } from "@opencode/ui/menu"
-import { createKeyed, usePlugin, type LineRange, type MountedSession, type SessionScreen } from "@opencode/plugin/gui"
+import { createKeyed, usePanel, usePlugin, type LineRange, type MountedSession, type SessionScreen } from "@opencode/plugin/gui"
 import { FileEditor } from "@opencode/plugin/gui/file"
 import { editorForFilePath } from "@opencode/plugin/gui/builtin"
 import ArtifactView from "./artifact-view"
@@ -260,6 +260,7 @@ export function SessionFileView(props: { session: MountedSession; screen: Sessio
   }
 
   const path = createMemo(() => fileTabPath(file, props.id))
+  const panel = usePanel()
   const editor = createMemo(() => editorForFilePath(path(), ctx.list(FileEditor))?.editor)
 
   const current = createMemo(() => {
@@ -551,7 +552,7 @@ export function SessionFileView(props: { session: MountedSession; screen: Sessio
       <PreviewFindBar find={previewFind} />
       <Switch>
         <Match when={editor()} keyed>
-          {(item) => <item.View path={path()} session={props.session} />}
+          {(item) => <item.View path={path()} session={props.session} visible={active() && panel.visible()} />}
         </Match>
         <Match when={current()?.loaded ? current()?.content : undefined}>
           {(value) => (

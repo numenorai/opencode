@@ -894,4 +894,4 @@ Your own plugin takes the same steps:
 
 ### File editors
 
-Register a bound component with `ctx.add(FileEditor, { extensions: [".board"], View: bindPlugin(Editor) })` from `@opencode/plugin/gui/file`. The first matching editor replaces the preview and owns its I/O. The component receives a workspace-relative path and the mounted session. Removing the editor restores the normal viewer.
+Register a bound component with `ctx.add(FileEditor, { extensions: [".board"], View: bindPlugin(Editor) })` from `@opencode/plugin/gui/file`. The first matching editor replaces the preview and owns its I/O. The component receives a workspace-relative path, the mounted session and a reactive visibility flag. Hide native embeds while invisible. Removing the editor restores the normal viewer.

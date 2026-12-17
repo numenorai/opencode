@@ -137,13 +137,15 @@ export interface FileEditorProps {
   readonly path: string
   /** Session that owns the tab. */
   readonly session: MountedSession
+  /** False when the tab is covered or the panel is closed. Hide native views then. */
+  readonly visible: boolean
 }
 
 /** A path-based editor that owns loading, saving, and reporting errors for its files. */
 export interface FileEditor {
   /** Filename extensions including the dot, matched case-insensitively. First matching editor wins. */
   readonly extensions: readonly string[]
-  /** Bound with bindPlugin. */
+  /** Bound with bindPlugin. The view stays mounted while switching between open file tabs. */
   readonly View: Component<FileEditorProps>
 }
 
