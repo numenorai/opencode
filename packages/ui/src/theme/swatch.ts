@@ -185,6 +185,10 @@ export const BUNDLED_THEME_SWATCHES = {
     dark: { sidebar: "#16181a", stage: "#232527", surface: "#2e3033", primary: "#5ea1ff", accent: "#bd5eff" },
     light: { sidebar: "#eeeff0", stage: "#ffffff", surface: "#e6e7e8", primary: "#0057d1", accent: "#a018ff" },
   },
+  dax: {
+    dark: { sidebar: "#171616", stage: "#242423", surface: "#302f2e", primary: "#cf3b37", accent: "#77becf" },
+    light: { sidebar: "#e6e2dd", stage: "#f5f2ee", surface: "#dedad5", primary: "#bc2526", accent: "#256d85" },
+  },
   dracula: {
     dark: { sidebar: "#1d1e28", stage: "#292a34", surface: "#33343f", primary: "#bd93f9", accent: "#ff79c6" },
     light: { sidebar: "#e8e8e1", stage: "#f8f8f2", surface: "#e0e0d9", primary: "#7c6bf5", accent: "#d16090" },
