@@ -293,9 +293,9 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
     if (tab === "append" && layout.state(key(files, address), session) !== "visible") setUnseen(`${session.key}\n${fileTabId(files, address)}`, true)
 
     // The selection changes what is under the person's pointer without a press of theirs.
-    if (unprompted && tab === "select" && layout.state(key(files, address), session) !== "visible")
+    if (unprompted && (tab === "open" || tab === "select") && layout.state(key(files, address), session) !== "visible")
       dispatchArrival({ type: "arrived", key: `${session.key}\n${fileTabId(files, address)}` })
-    openSource(session, address, tab ? { tab, background: true } : undefined)
+    openSource(session, address, tab ? { tab, background: tab !== "open" } : undefined)
   } })
 
   const open = (session: MountedSession, path: string, options?: OpenOptions) => {
