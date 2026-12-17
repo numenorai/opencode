@@ -43,6 +43,7 @@ import {
   type ArrivalGuardEvent,
 } from "./arrival-guard-machine"
 import {
+  FileEditor,
   FileTree,
   OpenInApp,
   type FileListProps,
@@ -84,7 +85,7 @@ import {
   type PickerEvent,
 } from "./picker-machine"
 import tabStyles from "./tabs.css?inline"
-import { onIdle, BuiltinPanel, BuiltinSlot, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"
+import { editorForFilePath, onIdle, BuiltinPanel, BuiltinSlot, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"
 import { Browser } from "@opencode/plugin/gui/browser"
 import { Changes } from "@opencode/plugin/gui/review"
 
@@ -467,16 +468,17 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
   const fileTab = (files: Files, id: string): BuiltinPanelTab => {
     const path = () => fileTabPath(files, id)
     const missing = () => files.missing(path())
+    const title = () => editorForFilePath(path(), ctx.list(FileEditor))?.title ?? getFilename(path())
 
     return {
       id,
       get title() {
-        const name = getFilename(path())
+        const name = title()
 
         return missing() ? ctx.t("tab.notFound", { name }) : name
       },
       label: (state) => <>
-        <FileVisual path={path()} temporary={state.preview} notFound={missing()} />
+        <FileVisual path={path()} name={title()} temporary={state.preview} notFound={missing()} />
         <Show when={unseen[`${state.session.key}\n${id}`]}>
           <span role="img" aria-label={ctx.t("tab.activity")} class="ms-1 size-1.5 shrink-0 rounded-full bg-v2-state-fg-info" />
         </Show>

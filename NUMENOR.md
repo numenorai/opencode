@@ -39,3 +39,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(plugin): register file editors by extension**. Plugins can render a workspace file in its native tab and load its contents. The app checks metadata with HEAD to avoid a second download.
 - **feat(app): keep file editors mounted across tab switches**. Switching files preserves editor state. Editors receive a visibility flag when covered or hidden.
 - **feat(plugin): open files in the native panel**. Plugins can open a file tab directly, select an existing tab or append one in the background.
+- **feat(plugin): let editors hide file extensions in tab labels**. Editors can omit the final extension from the tab title while preserving the full file path.

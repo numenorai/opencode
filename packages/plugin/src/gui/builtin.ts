@@ -579,7 +579,7 @@ export function builtinCatalog(catalog: BuiltinCatalog): Catalog {
  *
  * @param path - Normalized file path.
  * @param editors - Registered editors in priority order.
- * @returns The first matching editor, or undefined for the default file view.
+ * @returns The first matching editor and tab label, or undefined for the default file view.
  */
 export function editorForFilePath(path: string, editors: readonly FileEditor[]) {
   if (isMachinePath(path) || path.startsWith("skill://") || /^(?:[A-Za-z]:)?[/\\]/.test(path)) return
@@ -592,5 +592,5 @@ export function editorForFilePath(path: string, editors: readonly FileEditor[]) 
   const suffix = name.slice(dot).toLowerCase()
   const editor = editors.find((item) => item.extensions.some((ext) => ext.toLowerCase() === suffix))
 
-  if (editor) return { editor }
+  if (editor) return { editor, title: editor.hideExtension ? name.slice(0, dot) : name }
 }
