@@ -1,3 +1,4 @@
+import { appName } from "@/runtime/numenor-brand"
 import "@/index.css"
 import { VoiceProvider } from "@/voice/context"
 import { VoiceOverlay } from "@/voice/composer"
@@ -75,7 +76,7 @@ export function AppBaseProviders(
 
   return (
     <MetaProvider>
-      <Title>OpenCode</Title>
+      <Title>{appName}</Title>
       <Font />
       <ThemeProvider onThemeApplied={(mode, scheme) => props.onThemeApplied?.(mode, scheme)}>
         <LanguageProvider locale={props.locale} onNativeTranslations={props.onNativeTranslations}>
