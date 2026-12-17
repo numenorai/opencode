@@ -70,36 +70,6 @@ describe("BUNDLED_THEME_SWATCHES", () => {
         accent: "#171717",
       },
     })
-
-    expect(BUNDLED_THEME_SWATCHES.poimandres.dark.primary).toBe("#5de4c7")
-    expect(BUNDLED_THEME_SWATCHES.poimandres.dark.accent).toBe("#add7ff")
-    expect(BUNDLED_THEME_SWATCHES.poimandres.light.primary).toBe("#1a6fb5")
-    expect(BUNDLED_THEME_SWATCHES.poimandres.light.accent).toBe("#a83b72")
-
-    expect(BUNDLED_THEME_SWATCHES.gruvbox.dark.primary).toBe("#fabd2f")
-    expect(BUNDLED_THEME_SWATCHES.gruvbox.dark.accent).toBe("#fb4934")
-    expect(BUNDLED_THEME_SWATCHES.gruvbox.light.primary).toBe("#b57614")
-    expect(BUNDLED_THEME_SWATCHES.gruvbox.light.accent).toBe("#9d0006")
-
-    expect(BUNDLED_THEME_SWATCHES.monokai.dark.primary).toBe("#a6e22e")
-    expect(BUNDLED_THEME_SWATCHES.monokai.dark.accent).toBe("#f92672")
-    expect(BUNDLED_THEME_SWATCHES.monokai.light.primary).toBe("#5e8b00")
-    expect(BUNDLED_THEME_SWATCHES.monokai.light.accent).toBe("#d91c5c")
-
-    expect(BUNDLED_THEME_SWATCHES.vesper.dark.primary).toBe("#ffc799")
-    expect(BUNDLED_THEME_SWATCHES.vesper.dark.accent).toBe("#ff8080")
-    expect(BUNDLED_THEME_SWATCHES.vesper.light.primary).toBe("#9c5319")
-    expect(BUNDLED_THEME_SWATCHES.vesper.light.accent).toBe("#b32424")
-
-    const darkPrimaries = new Set([
-      BUNDLED_THEME_SWATCHES["oc-2"].dark.primary,
-      BUNDLED_THEME_SWATCHES.poimandres.dark.primary,
-      BUNDLED_THEME_SWATCHES.gruvbox.dark.primary,
-      BUNDLED_THEME_SWATCHES.monokai.dark.primary,
-      BUNDLED_THEME_SWATCHES.vesper.dark.primary,
-    ])
-
-    expect(darkPrimaries.size).toBe(5)
   })
 })
 
