@@ -41,3 +41,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(plugin): open files in the native panel**. Plugins can open a file tab directly, select an existing tab or append one in the background.
 - **feat(plugin): let editors hide file extensions in tab labels**. Editors can omit the final extension from the tab title while preserving the full file path.
 - **fix(desktop): stop loading OpenCode's changelog after updates** — What's New loads from `VITE_NUMENOR_CHANGELOG_URL`. When unset or empty, Dax marks updates as seen and hides the release notes setting.
+- **refactor(app): remove the unused animated wordmark** — Deleted the About page's animated OpenCode wordmark component and its one style rule; the static Dax wordmark replaced it.

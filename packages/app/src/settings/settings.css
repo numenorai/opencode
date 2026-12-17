@@ -360,10 +360,6 @@
   fill: currentColor;
 }
 
-.settings-about-letter-shadow {
-  opacity: 0.3;
-}
-
 .settings-about-faint,
 .settings-about-credits {
   color: var(--v2-text-text-faint);
