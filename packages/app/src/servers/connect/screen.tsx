@@ -1,7 +1,8 @@
 import { lazy, Show, Suspense, type Component, type ComponentProps } from "solid-js"
 import { Button } from "@opencode/ui/button"
 import { TextInput } from "@opencode/ui/text-input"
-import { Wordmark } from "@opencode/ui/wordmark"
+import { DaxWordmark } from "@/runtime/dax-wordmark"
+import { appName } from "@/runtime/numenor-brand"
 import { useLanguage } from "@/runtime/i18n/language"
 import { createServerConnectController } from "./controller"
 import { ConnectMethodSwitch } from "./method"
@@ -29,8 +30,8 @@ export function ConnectServerForm(props: {
   return (
     <main data-component="connect-server" aria-labelledby="server-connect-title">
       <div class="server-connect-content">
-        <div class="server-connect-brand" role="img" aria-label="OpenCode">
-          <Wordmark />
+        <div class="server-connect-brand" role="img" aria-label={appName}>
+          <DaxWordmark />
         </div>
         <header>
           <h1 id="server-connect-title">{language.t("server.connect.title")}</h1>

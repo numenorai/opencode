@@ -34,3 +34,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): replace the Discord report link on the error page** — Replaced the Discord report sentence and icon on the error page with a Help & feedback link.
 - **feat(app): use the Numenor mark for favicons** — Replaced the shared favicon files with the Numenor N mark.
 - **feat(desktop): use the Numenor mark for the production app icon** — Replaced the production desktop icon set with the Numenor N mark; dev and beta icons are unchanged.
+- **feat(app): show a static Dax wordmark** — Added a static Dax wordmark for the connect, error, About and new-session screens; upstream's animated wordmark is no longer shown.
