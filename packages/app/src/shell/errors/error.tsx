@@ -9,7 +9,6 @@ import { usePlatform } from "@/runtime/platform/platform"
 import { client } from "@/runtime/numenor-client"
 import { useLanguage } from "@/runtime/i18n/language"
 import { createIpcClients } from "@/runtime/plugin/ipc"
-import { Icon } from "@opencode/ui/icon"
 import { errorDescriptionKey, errorStatus } from "./description"
 import {
   INITIAL_ERROR_PAGE_STATE,
@@ -494,14 +493,12 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
         </Show>
         <div class="flex flex-col items-center gap-2 text-xs text-center">
           <div class="flex flex-wrap items-center justify-center gap-1">
-            {language.t("error.page.report.prefix")}
             <button
               type="button"
               class="flex items-center text-text-interactive-base gap-1"
               onClick={() => platform.openExternal(client.feedbackUrl)}
             >
-              <div>{language.t("error.page.report.discord")}</div>
-              <Icon name="discord" class="text-text-interactive-base" />
+              <div>{language.t("settings.helpFeedback")}</div>
             </button>
           </div>
           <Show when={platform.version}>
