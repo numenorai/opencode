@@ -130,3 +130,42 @@ export interface FileViewer {
 
 /** Viewers for file kinds the file view does not render itself. Contribute one with `ctx.add(FileViewer, viewer)`. */
 export const FileViewer = Registry.define<FileViewer>("file.viewer")
+
+/** Inputs to a workspace file editor. Use the session's server and directory to resolve the path. */
+export interface FileEditorProps {
+  /** Normalized workspace-relative path of this tab. */
+  readonly path: string
+  /** Session that owns the tab. */
+  readonly session: MountedSession
+  /** False when the tab is covered or the panel is closed. Hide native views then. */
+  readonly visible: boolean
+}
+
+/** A path-based editor that owns loading, saving, and reporting errors for its files. */
+export interface FileEditor {
+  /** Filename extensions including the dot, matched case-insensitively. First matching editor wins. */
+  readonly extensions: readonly string[]
+  /** Omit the extension from the tab label only. Defaults to false. */
+  readonly hideExtension?: boolean
+  /** Bound with bindPlugin. The view stays mounted while switching between open file tabs. */
+  readonly View: Component<FileEditorProps>
+}
+
+/** Contribute a workspace file editor with ctx.add(FileEditor, editor). Unclaimed files keep their usual viewer. */
+export const FileEditor = Registry.define<FileEditor>("file.editor")
+
+/** The native files panel's workspace tab controls. */
+export interface FileSource {
+  /**
+   * Open a file directly in its native tab, bypassing preview routing.
+   *
+   * @param session - The session that owns the workspace.
+   * @param path - Workspace-relative file path.
+   * @param tab - How the panel should place or select the tab.
+   * @param unprompted - True for an automatic open, so a pending click cannot land on the new view.
+   */
+  open(session: MountedSession, path: string, tab?: "open" | "select" | "append", unprompted?: boolean): void
+}
+
+/** Access the native files panel with ctx.use(FileSource). */
+export const FileSource = Contract.define<FileSource, "file.source">("file.source")

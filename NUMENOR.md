@@ -36,3 +36,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(desktop): use the Numenor mark for the production app icon** — Replaced the production desktop icon set with the Numenor N mark; dev and beta icons are unchanged.
 - **feat(app): show a static Dax wordmark** — Added a static Dax wordmark for the connect, error, About and new-session screens; upstream's animated wordmark is no longer shown.
 - **feat(desktop): update from the borb server per client** — Pointed packaged builds' update feed at `$NUMENOR_UPDATE_URL/<client>/<feed>/`, with the client from `VITE_NUMENOR_CLIENT` (`default` when unset); `script/pack.ts` fails unless both `NUMENOR_UPDATE_URL` and `VITE_NUMENOR_CLIENT` are set.
+- **feat(plugin): support custom file editors**. Plugins can load and edit workspace files by extension in native tabs and open them through the files panel.
