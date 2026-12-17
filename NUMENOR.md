@@ -26,3 +26,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): name the app Dax in window and page titles** — Added a brand file with the app name and used it for window titles, page titles, the Windows menu heading and the web manifest.
 - **feat(ui): add the Dax theme and make it the default** — Added a light and dark Dax theme from the Numenor brand colours and made it the default theme and start-up background.
 - **feat(ui): offer only the Dax theme** — Removed the other bundled themes from the app without deleting their files, and moved saved choices of them to Dax.
+- **feat(desktop): name the packaged desktop app Dax** — Moved the per-channel product names into the brand file as Dax, Dax Beta and Dax Dev.
