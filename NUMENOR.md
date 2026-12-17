@@ -44,3 +44,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **refactor(app): remove the unused animated wordmark** — Deleted the About page's animated OpenCode wordmark component and its one style rule; the static Dax wordmark replaced it.
 - **docs: remove the README translations** — Deleted the 21 translated copies of the upstream OpenCode README and the language links in `README.md`.
 - **refactor: remove stray upstream files** — Deleted an unreferenced screenshot, a third-party Korean IME install script kept beside the dependency patches, and an example migration directory with no package.
+- **refactor(ui): remove the unused MP3 notification sounds** — Deleted the 39 `.mp3` copies of notification sounds that nothing loads; the app uses the `.aac` files, and the six `.mp3` files the terminal UI and a Lab page use are kept.
