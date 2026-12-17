@@ -10,7 +10,7 @@ import { LineCommentOverflowIcon } from "@opencode/ui/line-comment"
 import { Menu } from "@opencode/ui/menu"
 import { createKeyed, usePlugin, type LineRange, type MountedSession, type SessionScreen } from "@opencode/plugin/gui"
 import { FileEditor } from "@opencode/plugin/gui/file"
-import { editorFor } from "@opencode/plugin/gui/builtin"
+import { editorForFilePath } from "@opencode/plugin/gui/builtin"
 import ArtifactView from "./artifact-view"
 import { useShared } from "./context"
 import { createPreviewFind, PreviewFindBar } from "./find"
@@ -260,7 +260,7 @@ export function SessionFileView(props: { session: MountedSession; screen: Sessio
   }
 
   const path = createMemo(() => fileTabPath(file, props.id))
-  const editor = createMemo(() => editorFor(path(), ctx.list(FileEditor))?.editor)
+  const editor = createMemo(() => editorForFilePath(path(), ctx.list(FileEditor))?.editor)
 
   const current = createMemo(() => {
     const p = path()
