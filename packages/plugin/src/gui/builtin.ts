@@ -581,7 +581,7 @@ export function builtinCatalog(catalog: BuiltinCatalog): Catalog {
  * @param editors - Registered editors in priority order.
  * @returns The first matching editor, or undefined for the default file view.
  */
-export function editorFor(path: string, editors: readonly FileEditor[]) {
+export function editorForFilePath(path: string, editors: readonly FileEditor[]) {
   if (isMachinePath(path) || path.startsWith("skill://") || /^(?:[A-Za-z]:)?[/\\]/.test(path)) return
 
   const name = getFilename(path)

@@ -28,7 +28,7 @@ import {
   type SessionScreen,
 } from "@opencode/plugin/gui"
 import { FileEditor } from "@opencode/plugin/gui/file"
-import { editorFor } from "@opencode/plugin/gui/builtin"
+import { editorForFilePath } from "@opencode/plugin/gui/builtin"
 import { current, useShared } from "./context"
 import SessionFileList, { applyFileListKeyDown } from "./list"
 import OpenInAppButton, { useOpenInApp } from "./open-in-app"
@@ -383,7 +383,7 @@ function SessionFileViews(props: {
             const path = fileTabPath(scope.screen.file, id)
             const kind = artifactKind(path)
 
-            return kind === "document" || kind === "spreadsheet" || kind === "presentation" || !!editorFor(path, ctx.list(FileEditor))
+            return kind === "document" || kind === "spreadsheet" || kind === "presentation" || !!editorForFilePath(path, ctx.list(FileEditor))
           }),
         )
 
