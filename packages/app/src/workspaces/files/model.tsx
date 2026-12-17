@@ -9,6 +9,9 @@ import { useParams } from "@solidjs/router"
 import { getDirectory, getFilename, isMachinePath } from "@opencode/util/path"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { useLanguage } from "@/runtime/i18n/language"
+import { FileEditor } from "@opencode/plugin/gui/file"
+import { editorFor } from "@opencode/plugin/gui/builtin"
+import { usePluginHost } from "@/runtime/plugin/host"
 import { usePluginAttachment } from "@/runtime/plugin/host-apis"
 import { createPathHelpers, machineFileMatches, splitMachineFile } from "./path"
 import { artifactKind, artifactMime } from "@opencode/util/artifact"
@@ -49,6 +52,7 @@ export const { use: useFile, provider: FileProvider, context: FileContext } = cr
     const server = useServer()
     const platform = usePlatform()
     const language = useLanguage()
+    const plugins = usePluginHost()
     const attachment = usePluginAttachment()
 
     const scope = createMemo(() => sdk().directory)
@@ -254,6 +258,8 @@ export const { use: useFile, provider: FileProvider, context: FileContext } = cr
     // for a response, and its body may take as long as it needs. A file on a paired machine reads through the server,
     // which with a password streams it from a URL carrying a ticket for that path; one it fails to issue downloads.
     const read = (file: string, request: { path: string; location: { directory: string } }, signal: AbortSignal) => {
+      // A plugin's editor loads the file itself, so the HEAD only tells whether it is still there.
+      const ownBytes = !!editorFor(file, plugins.list(FileEditor))
       const machine = isMachinePath(file)
 
       const download = () =>
@@ -266,7 +272,7 @@ export const { use: useFile, provider: FileProvider, context: FileContext } = cr
       let expires: number | undefined
 
       const streamUrl = (): Promise<string | undefined> => {
-        if (!streamedKinds.has(artifactKind(file))) return Promise.resolve(undefined)
+        if (!ownBytes && !streamedKinds.has(artifactKind(file))) return Promise.resolve(undefined)
 
         if (!machine)
           return Promise.resolve(
