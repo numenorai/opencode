@@ -1,4 +1,5 @@
 import { flow, Option, Schema } from "effect"
+import { brandDictionary, brandMessage } from "../numenor-i18n"
 
 export const DESKTOP_NATIVE_LOCALES = [
   "en",
@@ -231,7 +232,7 @@ function locale(value: string) {
 // Bun's ICU currently reports Punjabi's Arabic script as the invalid "Aran" code.
 const normalizeScript = (script?: string) => (script === "Aran" ? "Arab" : script)
 
-export const DESKTOP_NATIVE_ENGLISH = {
+export const DESKTOP_NATIVE_ENGLISH = brandDictionary({
   "desktop.microphoneUsage":
     "OpenCode uses your microphone for voice calls and lets websites you allow in the browser pane use it.",
   "desktop.cameraUsage": "OpenCode lets websites you allow in the browser pane use your camera.",
@@ -324,7 +325,7 @@ export const DESKTOP_NATIVE_ENGLISH = {
     "Your sessions, terminals and MCP servers keep going after you quit. You can change this anytime in Settings > General.",
   "desktop.backgroundNotice.quit": "Quit",
   "desktop.backgroundNotice.openSettings": "Open Settings",
-} as const
+} as const)
 
 export type DesktopNativeKey = keyof typeof DESKTOP_NATIVE_ENGLISH
 
@@ -344,7 +345,9 @@ export function createDesktopNativeBundle(
   return {
     locale,
     // SAFETY: the entries map every DesktopNativeKey to a string, which is exactly DesktopNativeMessages.
-    messages: Object.fromEntries(DESKTOP_NATIVE_KEYS.map((key) => [key, translate(key)])) as DesktopNativeMessages,
+    messages: Object.fromEntries(
+      DESKTOP_NATIVE_KEYS.map((key) => [key, brandMessage(key, translate(key))]),
+    ) as DesktopNativeMessages,
   }
 }
 
