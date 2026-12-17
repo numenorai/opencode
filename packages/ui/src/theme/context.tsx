@@ -3,7 +3,7 @@
 import { createMemo, createSignal, onCleanup, onMount, untrack } from "solid-js"
 import { makeEventListener } from "@solid-primitives/event-listener"
 import { createSimpleContext } from "../context/helper"
-import oc2ThemeJson from "./themes/oc-2.json"
+import { numenorTheme, numenorThemeFiles, numenorThemeId } from "./numenor"
 import { resolveThemeVariant, themeToCss } from "./resolve"
 import { resolveThemeVariantV2, themeV2ToCss } from "./v2/resolve"
 import type { DesktopTheme } from "./types"
@@ -53,7 +53,7 @@ let known: Set<string> | undefined
 
 function getFiles() {
   if (files) return files
-  files = import.meta.glob<{ default: DesktopTheme }>("./themes/*.json")
+  files = numenorThemeFiles
 
   return files
 }
@@ -126,10 +126,6 @@ const names = new Map(
     zenburn: "Zenburn",
   }),
 )
-
-// SAFETY: oc-2.json follows desktop-theme.schema.json; JSON modules only widen its colors to `string`, and
-// v2/resolve.test.ts resolves the same file as a DesktopTheme.
-const oc2Theme = oc2ThemeJson as DesktopTheme
 
 // Storage access throws where localStorage is missing or blocked; every caller treats that as no stored value.
 function read(key: string) {
@@ -293,10 +289,10 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
   }) => {
     // An id no theme has yet stays selected until `settle`: a registered theme can arrive after startup.
     const initial = createThemeState({
-      themeId: read(STORAGE_KEYS.THEME_ID) || props.defaultTheme || DEFAULT_THEME_ID,
+      themeId: numenorThemeId(STORAGE_KEYS.THEME_ID, names, read, write) || props.defaultTheme || DEFAULT_THEME_ID,
       scheme: parseColorScheme(read(STORAGE_KEYS.COLOR_SCHEME)),
       systemMode: getSystemMode(),
-      defaultTheme: oc2Theme,
+      defaultTheme: numenorTheme,
       bundled: knownThemes(),
     })
 
@@ -422,7 +418,7 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
       mode: createMemo(() => selectMode(state())),
       swatch: (id: string, targetMode?: ResolvedMode): ThemeSwatchColors | undefined => {
         const m = targetMode ?? selectMode(state())
-        const bundled = getBundledThemeSwatch(id, m)
+        const bundled = knownThemes().has(id) && getBundledThemeSwatch(id, m)
 
         if (bundled) return bundled
 
@@ -432,9 +428,10 @@ export const { use: useTheme, provider: ThemeProvider } = createSimpleContext({
       },
       // Bundled and registered themes in one list, alphabetical by name.
       ids: () =>
-        [...themeIDs(), ...Object.keys(state().themes).filter((id) => !knownThemes().has(id))].toSorted((a, b) =>
-          name(a).localeCompare(name(b), undefined, { sensitivity: "base" }),
-        ),
+        [
+          ...themeIDs(),
+          ...Object.keys(state().themes).filter((id) => id !== DEFAULT_THEME_ID && !knownThemes().has(id)),
+        ].toSorted((a, b) => name(a).localeCompare(name(b), undefined, { sensitivity: "base" })),
       name,
       /** Loads every bundled theme; resolves once each import has loaded, failed or timed out. */
       loadThemes: () => {

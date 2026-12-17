@@ -25,3 +25,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **fix(build): declare `@types/node` where packages typecheck core and util** — Added the missing dev dependency to the nine packages whose typecheck reads `@opencode/core`/`@opencode/util` source, unbreaking `bun run check`.
 - **feat(app): name the app Dax in window and page titles** — Added a brand file with the app name and used it for window titles, page titles, the Windows menu heading and the web manifest.
 - **feat(ui): add the Dax theme and make it the default** — Added a light and dark Dax theme from the Numenor brand colours and made it the default theme and start-up background.
+- **feat(ui): offer only the Dax theme** — Removed the other bundled themes from the app without deleting their files, and moved saved choices of them to Dax.
