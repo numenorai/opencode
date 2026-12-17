@@ -43,3 +43,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **fix(desktop): stop loading OpenCode's changelog after updates** — What's New loads from `VITE_NUMENOR_CHANGELOG_URL`. When unset or empty, Dax marks updates as seen and hides the release notes setting.
 - **refactor(app): remove the unused animated wordmark** — Deleted the About page's animated OpenCode wordmark component and its one style rule; the static Dax wordmark replaced it.
 - **docs: remove the README translations** — Deleted the 21 translated copies of the upstream OpenCode README and the language links in `README.md`.
+- **refactor: remove stray upstream files** — Deleted an unreferenced screenshot, a third-party Korean IME install script kept beside the dependency patches, and an example migration directory with no package.
