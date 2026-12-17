@@ -1,25 +1,18 @@
 import path from "node:path"
-import { appNames } from "@opencode/app/brand"
+import { appIDs, appNames, localAppUserModelID } from "@opencode/app/brand"
 
 export type Channel = "local" | "dev" | "beta" | "prod"
-
-const appIDs: Record<Channel, string> = {
-  local: "ai.opencode.desktop.dev",
-  dev: "ai.opencode.desktop.dev",
-  beta: "ai.opencode.desktop.beta",
-  prod: "ai.opencode.desktop",
-}
 
 // Unpackaged dev runs keep the dev profile directory (`appID`), but use a separate Windows
 // AppUserModelID: Electron writes a Start Menu `Electron.lnk` with the active AUMID on the first
 // toast, which would otherwise shadow the installed OpenCode Dev shortcut and route its toast
 // clicks to bare `electron.exe`.
-const LOCAL_APP_USER_MODEL_ID = "ai.opencode.desktop.local"
+const LOCAL_APP_USER_MODEL_ID = localAppUserModelID
 
 export function resolveIdentity(channel: Channel, packaged: boolean) {
   return {
     appName: appNames[packaged ? channel : "local"],
-    appID: packaged ? appIDs[channel] : "ai.opencode.desktop.dev",
+    appID: packaged ? appIDs[channel] : appIDs.local,
     appUserModelID: packaged ? appIDs[channel] : LOCAL_APP_USER_MODEL_ID,
   }
 }
