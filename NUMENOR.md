@@ -33,3 +33,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): select per-client values at build time** — Added a client file for per-client values, starting with the feedback link, selected by `VITE_NUMENOR_CLIENT`.
 - **feat(app): replace the Discord report link on the error page** — Replaced the Discord report sentence and icon on the error page with a Help & feedback link.
 - **feat(app): use the Numenor mark for favicons** — Replaced the shared favicon files with the Numenor N mark.
+- **feat(desktop): use the Numenor mark for the production app icon** — Replaced the production desktop icon set with the Numenor N mark; dev and beta icons are unchanged.
