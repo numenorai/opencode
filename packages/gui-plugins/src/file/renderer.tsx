@@ -85,7 +85,7 @@ import {
   type PickerEvent,
 } from "./picker-machine"
 import tabStyles from "./tabs.css?inline"
-import { editorFor, onIdle, BuiltinPanel, BuiltinSlot, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"
+import { editorForFilePath, onIdle, BuiltinPanel, BuiltinSlot, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"
 import { Browser } from "@opencode/plugin/gui/browser"
 import { Changes } from "@opencode/plugin/gui/review"
 
@@ -468,7 +468,7 @@ const setup: Plugin.Setup<typeof File> = (ctx) => {
   const fileTab = (files: Files, id: string): BuiltinPanelTab => {
     const path = () => fileTabPath(files, id)
     const missing = () => files.missing(path())
-    const title = () => editorFor(path(), ctx.list(FileEditor))?.title ?? getFilename(path())
+    const title = () => editorForFilePath(path(), ctx.list(FileEditor))?.title ?? getFilename(path())
 
     return {
       id,
