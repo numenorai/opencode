@@ -7,7 +7,7 @@ import { NativeArch } from "../../script/native-arch"
 import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
 import { CLI_BINARIES, getCurrentCli, nodePtyPackage } from "./script/utils"
 import { previewBinding, verifyPreviewBinding } from "./script/preview-binding"
-import { appNames } from "@opencode/app/brand"
+import { appIDs, appNames, artifactPrefix, protocolScheme, rpmPackageNames } from "@opencode/app/brand"
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -42,11 +42,7 @@ function resolveChannel() {
   return "dev"
 }
 
-const APP_IDS = {
-  dev: "ai.opencode.desktop.dev",
-  beta: "ai.opencode.desktop.beta",
-  prod: "ai.opencode.desktop",
-} as const
+const APP_IDS = appIDs
 
 // The update service answers a multi-range request that carries electron-updater's `Cache-Control: no-cache` with the
 // whole file instead of `multipart/byteranges`, so every differential download failed and fell back to the full
@@ -79,7 +75,7 @@ const getBase = (appId: string): Configuration => {
   const desktopName = `${appId}.desktop`
 
   return {
-    artifactName: "opencode-desktop-${os}-${arch}.${ext}",
+    artifactName: `${artifactPrefix}-\${os}-\${arch}.\${ext}`,
     directories: {
       output: "dist",
       buildResources: "resources",
@@ -211,7 +207,7 @@ const getBase = (appId: string): Configuration => {
     },
     protocols: {
       name: appNames.prod,
-      schemes: ["opencode"],
+      schemes: [protocolScheme],
     },
     win: {
       icon: `resources/icons/icon.ico`,
@@ -259,7 +255,7 @@ export function getConfig() {
         publish: updateFeed("dev"),
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
-          packageName: "opencode-dev",
+          packageName: rpmPackageNames.dev,
           fpm: [rpmNoBuildIdLinksFpm, ...previewCompressionFpm("rpm"), metainfoFpm(appId)],
         },
       }
@@ -270,11 +266,11 @@ export function getConfig() {
         ...base,
         appId,
         productName: appNames.beta,
-        protocols: { name: appNames.beta, schemes: ["opencode"] },
+        protocols: { name: appNames.beta, schemes: [protocolScheme] },
         publish: updateFeed("beta"),
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
-          packageName: "opencode-beta",
+          packageName: rpmPackageNames.beta,
           fpm: [rpmNoBuildIdLinksFpm, ...previewCompressionFpm("rpm"), metainfoFpm(appId)],
         },
       }
@@ -285,7 +281,7 @@ export function getConfig() {
         ...base,
         appId,
         productName: appNames.prod,
-        protocols: { name: appNames.prod, schemes: ["opencode"] },
+        protocols: { name: appNames.prod, schemes: [protocolScheme] },
         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
         mac: { ...base.mac, icon: "resources/icons/icon.icon" },
@@ -293,7 +289,10 @@ export function getConfig() {
         dmg: { icon: "resources/icons/icon.icns" },
         publish: updateFeed("latest"),
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },
-        rpm: { packageName: "opencode", fpm: [rpmNoBuildIdLinksFpm, metainfoFpm(appId), legacyDesktopEntryFpm] },
+        rpm: {
+          packageName: rpmPackageNames.prod,
+          fpm: [rpmNoBuildIdLinksFpm, metainfoFpm(appId), legacyDesktopEntryFpm],
+        },
       }
     }
   }
