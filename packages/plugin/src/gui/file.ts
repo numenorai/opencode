@@ -151,3 +151,19 @@ export interface FileEditor {
 
 /** Contribute a workspace file editor with ctx.add(FileEditor, editor). Unclaimed files keep their usual viewer. */
 export const FileEditor = Registry.define<FileEditor>("file.editor")
+
+/** The native files panel's workspace tab controls. */
+export interface FileSource {
+  /**
+   * Open a file directly in its native tab, bypassing preview routing.
+   *
+   * @param session - The session that owns the workspace.
+   * @param path - Workspace-relative file path.
+   * @param tab - How the panel should place or select the tab.
+   * @param unprompted - True for an automatic open, so a pending click cannot land on the new view.
+   */
+  open(session: MountedSession, path: string, tab?: "open" | "select" | "append", unprompted?: boolean): void
+}
+
+/** Access the native files panel with ctx.use(FileSource). */
+export const FileSource = Contract.define<FileSource, "file.source">("file.source")
