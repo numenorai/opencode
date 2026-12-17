@@ -9,6 +9,8 @@ import { sampledChecksum } from "@opencode/util/encode"
 import { LineCommentOverflowIcon } from "@opencode/ui/line-comment"
 import { Menu } from "@opencode/ui/menu"
 import { createKeyed, usePlugin, type LineRange, type MountedSession, type SessionScreen } from "@opencode/plugin/gui"
+import { FileEditor } from "@opencode/plugin/gui/file"
+import { editorForFilePath } from "@opencode/plugin/gui/builtin"
 import ArtifactView from "./artifact-view"
 import { useShared } from "./context"
 import { createPreviewFind, PreviewFindBar } from "./find"
@@ -258,6 +260,7 @@ export function SessionFileView(props: { session: MountedSession; screen: Sessio
   }
 
   const path = createMemo(() => fileTabPath(file, props.id))
+  const editor = createMemo(() => editorForFilePath(path(), ctx.list(FileEditor))?.editor)
 
   const current = createMemo(() => {
     const p = path()
@@ -547,6 +550,9 @@ export function SessionFileView(props: { session: MountedSession; screen: Sessio
     <div ref={(el) => (state.root = el)} class="relative h-full min-h-0 flex flex-col">
       <PreviewFindBar find={previewFind} />
       <Switch>
+        <Match when={editor()} keyed>
+          {(item) => <item.View path={path()} session={props.session} />}
+        </Match>
         <Match when={current()?.loaded ? current()?.content : undefined}>
           {(value) => (
             <ArtifactView

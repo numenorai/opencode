@@ -1,6 +1,8 @@
 // The parts of the SDK only the app's built-in plugins use, for workspace imports only: `tsconfig.build.json` leaves it
 // out of `dist`, and `script/pack.ts` exports it as `null`. Public SDK modules never import it.
 
+import { getFilename, isMachinePath } from "@opencode/util/path"
+import type { FileEditor } from "./file.js"
 import type { Schema } from "effect"
 import type { Context } from "./context.js"
 import { Registry, type Catalog, type Cleanup, type Contract, type Messages, type Persisted, type StoreDeclaration, type StoreFrom } from "./core.js"
@@ -570,4 +572,25 @@ export type BuiltinCatalog = {
 export function builtinCatalog(catalog: BuiltinCatalog): Catalog {
   // SAFETY: both hosts read a catalog as `BuiltinCatalog` and call a locale's loader; only built-ins pass one.
   return catalog as Catalog
+}
+
+/**
+ * Match a workspace file the same way when loading it and rendering its tab.
+ *
+ * @param path - Normalized file path.
+ * @param editors - Registered editors in priority order.
+ * @returns The first matching editor, or undefined for the default file view.
+ */
+export function editorForFilePath(path: string, editors: readonly FileEditor[]) {
+  if (isMachinePath(path) || path.startsWith("skill://") || /^(?:[A-Za-z]:)?[/\\]/.test(path)) return
+
+  const name = getFilename(path)
+  const dot = name.lastIndexOf(".")
+
+  if (dot <= 0 || dot === name.length - 1) return
+
+  const suffix = name.slice(dot).toLowerCase()
+  const editor = editors.find((item) => item.extensions.some((ext) => ext.toLowerCase() === suffix))
+
+  if (editor) return { editor }
 }
