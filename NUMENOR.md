@@ -20,6 +20,7 @@ This fork ships only the desktop app, so upstream material it does not ship is d
 - **refactor: remove the VS Code extension** — `sdks/`: upstream's extension that opened or focused an opencode terminal in VS Code and inserted file references into it.
 - **refactor: remove the Salesforce project** — `salesforce/`: upstream's Salesforce metadata that defined Console signup fields and a lead source for its CRM records.
 - **refactor: remove the OpenCode mark images** — `packages/identity/`: six image files of the OpenCode mark, in light and dark and three sizes.
+- **refactor: remove the Nix packaging** — `flake.nix`, `flake.lock`, `nix/`, `.github/nix-hashes/` and the workflows `check-nix.yml`, `bot-nix-hashes.yml` and `check-bot-scope.yml`: upstream's Nix packages and development shells for the CLI and desktop app, and the bot that kept their dependency hashes current.
 
 ## Change index
 
