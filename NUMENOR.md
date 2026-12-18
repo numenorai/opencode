@@ -57,6 +57,7 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): remove the links to OpenCode's docs from Settings** — Removed the themes "Learn more" link from Appearance and the "Add skills" links from the global and project Skills lists, which opened opencode.ai's documentation.
 - **feat(app): remove the Interface sounds switch** — Removed the switch and its settings-search entry from Notifications; it only controlled the sounds of upstream's wordmark game, which the app no longer shows. The stored setting is kept.
 - **feat(app): use the bundled Numenor mark for notifications** — Notifications load the app's own `favicon-96x96-v3.png` instead of fetching OpenCode's favicon from opencode.ai, on desktop and web.
+- **feat(app): remove the Browse and Hex tips** — Removed the two tip toasts that advertised upstream's browser extension and Anomaly's Hex app, with the installed-app check only the Hex tip used. The tip queue stays, with no tips in it.
 - **feat(plugin): register file editors by extension**. Plugins can render a workspace file in its native tab and load its contents. The app checks metadata with HEAD to avoid a second download.
 - **feat(app): keep file editors mounted across tab switches**. Switching files preserves editor state. Editors receive a visibility flag when covered or hidden.
 - **feat(plugin): open files in the native panel**. Plugins can open a file tab directly, select an existing tab or append one in the background.
