@@ -10,6 +10,7 @@ These instructions take precedence over the upstream defaults below for Numenor 
 - Do not build or install a packaged `.app` or DMG to test a change. A local build is ad-hoc signed and shares the `ai.opencode.desktop.dev` bundle ID with the dev bundle, so every rebuild changes the code identity macOS recorded: it discards the file-access grants and the keychain entry and prompts for them again. Only a Developer ID signature keeps those across rebuilds.
 - When simplifying the UI for non-coders, use the shared `simplifiedUI` flag to hide controls in the presentation layer. Keep the underlying functionality available to advanced users with the flag off. Verify both states.
 - Keep each PR focused on one change. Add one line to [NUMENOR.md](NUMENOR.md) with the PR title and a short description of what changed. Explain why in the commit body, including what to preserve if upstream changes the same code. Keep that rationale when squashing.
+- Issues are disabled on this fork, so no PR needs to reference one. Under `### Issue for this PR`, write `N/A` or link a related PR. This overrides the requirement below and in the `pull-request` skill for `fix`, `chore`, and `test` PRs to reference an issue.
 
 ## Upstream OpenCode instructions
 
