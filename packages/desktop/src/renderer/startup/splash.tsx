@@ -1,8 +1,6 @@
-import { Splash } from "@opencode/ui/logo"
-import { Wordmark } from "@opencode/ui/wordmark"
+import { DaxWordmark } from "@opencode/app/dax-wordmark"
 import type { Platform } from "@opencode/app/desktop"
-import { onCleanup, onMount, Show } from "solid-js"
-import "./splash.css"
+import { onCleanup, onMount } from "solid-js"
 
 export function LoadingSplash(props: {
   deep: boolean
@@ -46,49 +44,32 @@ export function LoadingSplash(props: {
   }
 
   return (
-    <Show
-      when={props.firstLaunch}
-      fallback={
-        <div
-          data-component="startup-splash"
-          class="h-dvh w-screen flex flex-col items-center justify-center"
-          classList={{
-            "bg-v2-background-bg-deep": props.deep,
-            "bg-v2-background-bg-base": !props.deep,
-          }}
-        >
-          <Splash class="w-16 h-20 opacity-50 animate-pulse" />
-        </div>
-      }
+    <div
+      data-component={props.firstLaunch ? "first-launch-splash" : "startup-splash"}
+      data-drawing={props.drawingPaused ? "pending" : "running"}
+      aria-hidden="true"
+      class="h-dvh w-screen"
+      classList={{
+        "bg-v2-background-bg-deep": !props.firstLaunch && props.deep,
+        "bg-v2-background-bg-base": props.firstLaunch || !props.deep,
+      }}
+      style={{
+        // Match the default session's titlebar, panel insets, and wordmark position.
+        "padding-block-start": `calc(${titlebarHeight()} + ${props.platform.os === "windows" ? 1 : 8}px)`,
+        "padding-block-end": "8px",
+        "padding-inline": "32px",
+      }}
+      onAnimationEnd={(event) => {
+        if (props.firstLaunch && event.animationName === "numenor-squiggle-reveal") props.onDrawEnd()
+      }}
     >
-      <div
-        data-component="first-launch-splash"
-        data-drawing={props.drawingPaused ? "pending" : "running"}
-        aria-hidden="true"
-        class="h-dvh w-screen bg-v2-background-bg-base"
-        style={{
-          // Match the default session's titlebar, panel insets, and wordmark position.
-          "padding-block-start": `calc(${titlebarHeight()} + ${props.platform.os === "windows" ? 1 : 8}px)`,
-          "padding-block-end": "8px",
-          "padding-inline": "32px",
-        }}
-        onAnimationEnd={(event) => {
-          if (event.animationName === "first-launch-wordmark-draw") props.onDrawEnd()
-        }}
-      >
-        <div class="relative size-full">
-          <div class="absolute inset-x-0 top-[25.375%]">
-            <div class="mx-auto w-full max-w-[720px]">
-              <Wordmark
-                outline
-                fade={false}
-                muted={false}
-                class="mx-auto block h-auto w-4/5 text-v2-icon-icon-faint opacity-50"
-              />
-            </div>
+      <div class="relative size-full">
+        <div class="absolute inset-x-0 top-[25.375%]">
+          <div class="mx-auto w-full max-w-[720px]">
+            <DaxWordmark animate class="mx-auto block h-auto w-4/5 text-v2-text-text-base" />
           </div>
         </div>
       </div>
-    </Show>
+    </div>
   )
 }
