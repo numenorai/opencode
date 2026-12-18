@@ -18,6 +18,7 @@ Use `simplifiedUI` from [the Numenor runtime module](packages/app/src/runtime/nu
 This fork ships only the desktop app, so upstream material it does not ship is deleted here. Upstream keeps changing those paths: a sync stops on each deleted file upstream edited, and brings back each file upstream added. After every sync, delete every path listed below again with `git rm -r --ignore-unmatch <path>`.
 
 - **refactor: remove the VS Code extension** — `sdks/`: upstream's extension that opened or focused an opencode terminal in VS Code and inserted file references into it.
+- **refactor: remove the Salesforce project** — `salesforce/`: upstream's Salesforce metadata that defined Console signup fields and a lead source for its CRM records.
 
 ## Change index
 
