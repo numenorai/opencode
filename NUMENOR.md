@@ -59,6 +59,7 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(app): use the bundled Numenor mark for notifications** — Notifications load the app's own `favicon-96x96-v3.png` instead of fetching OpenCode's favicon from opencode.ai, on desktop and web.
 - **feat(app): remove the Browse and Hex tips** — Removed the two tip toasts that advertised upstream's browser extension and Anomaly's Hex app, with the installed-app check only the Hex tip used. The tip queue stays, with no tips in it.
 - **feat(app): name the app Dax in the voice prompts** — The two voice assistant prompts take the app name from the brand file, so the assistant no longer introduces itself as OpenCode's. Dax does not ship voice yet, so this is future-proofing.
+- **feat(app): remove upstream's credits from About** — Removed the writer and illustrator credits, the contributor count with its request to GitHub, the publication lines and the Anomaly brush from the About page, and deleted `settings/about/contributors.ts`, its test and `anomaly-brush.svg`.
 - **feat(plugin): register file editors by extension**. Plugins can render a workspace file in its native tab and load its contents. The app checks metadata with HEAD to avoid a second download.
 - **feat(app): keep file editors mounted across tab switches**. Switching files preserves editor state. Editors receive a visibility flag when covered or hidden.
 - **feat(plugin): open files in the native panel**. Plugins can open a file tab directly, select an existing tab or append one in the background.
