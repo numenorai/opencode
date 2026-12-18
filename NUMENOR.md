@@ -63,3 +63,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **refactor(ui): remove the unused MP3 notification sounds** — Deleted the 39 `.mp3` copies of notification sounds that nothing loads; the app uses the `.aac` files, and the six `.mp3` files the terminal UI and a Lab page use are kept.
 - **refactor(ui): remove the unused fonts** — Deleted the Inter and JetBrains Mono Nerd Font files in `packages/ui` that nothing loads; the app uses its own Inter and OpenMono files.
 - **refactor(ui): remove the unused bundled themes** — Deleted the 46 upstream colour themes the app no longer loads, with their swatch table entries and test assertions; `dax.json` and `oc-2.json` remain.
+- **refactor(app): remove the new-session wordmark game** — Deleted the pin-board and brick-breaker game behind the old grabbable wordmark, with its tests and Lab page, and its wiring in the new-session view; the static Dax wordmark already made it unreachable.
