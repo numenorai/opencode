@@ -23,8 +23,6 @@ import {
 } from "@/new-session/project/selector"
 import type { useNewSessionLocationDialog } from "@/new-session/location/dialog"
 import { useLanguage } from "@/runtime/i18n/language"
-import { useWorkspaceLocation } from "@/workspaces/location"
-import { createProviderTip, ProviderTip } from "@/providers/connect/tip"
 import { NEW_SESSION_CONTENT_WIDTH } from "@/new-session/layout"
 import { Persist, persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
@@ -101,17 +99,9 @@ export function NewSessionView(props: {
             </div>
           </div>
         </div>
-        <NewSessionTips selection={props.composer.model.selection} onDone={props.composer.restoreFocus} />
       </div>
     </div>
   )
-}
-
-function NewSessionTips(props: { selection: ComposerModel["model"]["selection"]; onDone: () => void }) {
-  const sdk = useWorkspaceLocation()
-  const tip = createProviderTip(() => sdk().directory)
-
-  return <ProviderTip tip={tip} selection={props.selection} onDone={props.onDone} />
 }
 
 // Keeps as many leading segments as fit, then "…/", then the last two segments. The cut always lands on a slash.
