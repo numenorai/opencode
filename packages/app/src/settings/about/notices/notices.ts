@@ -4,12 +4,14 @@ import { crates, crateTexts } from "./crates"
 import { fonts } from "./fonts"
 import nerdFontsLicenses from "./nerd-fonts-licenses.txt?raw"
 import nerdFontsNotice from "./nerd-fonts-notice.txt?raw"
+import { openCodeNotice } from "./numenor-notices"
 
 /**
  * Third-party software that ships inside the app, with the attribution its license asks redistributions to carry.
  * Notices and license texts are reproduced verbatim from each project, so they are not translated.
  */
 export const notices = [
+  openCodeNotice,
   {
     name: "OpenMono",
     detail: undefined,
