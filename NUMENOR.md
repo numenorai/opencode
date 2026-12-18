@@ -21,6 +21,7 @@ This fork ships only the desktop app, so upstream material it does not ship is d
 - **refactor: remove the Salesforce project** — `salesforce/`: upstream's Salesforce metadata that defined Console signup fields and a lead source for its CRM records.
 - **refactor: remove the OpenCode mark images** — `packages/identity/`: six image files of the OpenCode mark, in light and dark and three sizes.
 - **refactor: remove the Nix packaging** — `flake.nix`, `flake.lock`, `nix/`, `.github/nix-hashes/` and the workflows `check-nix.yml`, `bot-nix-hashes.yml` and `check-bot-scope.yml`: upstream's Nix packages and development shells for the CLI and desktop app, and the bot that kept their dependency hashes current.
+- **refactor: remove the terminal daemon source** — `packages/process-daemon/`, `.github/actions/prefetch-ghostty/`, `.github/release/publish-process-daemon.sh` and the workflows `check-process-daemon.yml` and `release-process-daemon.yml`: the Rust source of the `@opencode/pty` terminal daemon and the automation that built and published it. The app uses the published npm package.
 
 ## Change index
 
