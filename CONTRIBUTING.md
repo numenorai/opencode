@@ -41,5 +41,5 @@ For GUI package changes, also run `bun run lint:changed` from the root.
 
 - Base your branch on `origin/numenor` and target `numenor`. For stacked PRs, use the preceding branch as the base.
 - Keep each PR focused on one change and use a `type(scope): summary` title.
-- Fill in the [pull request template](.github/pull_request_template.md). Issues are disabled on this fork, so write `N/A` under `### Issue for this PR`.
+- Fill in the [pull request template](.github/pull_request_template.md). Issues are disabled on this fork, so under `### Issue for this PR`, write `N/A` or link a related PR.
 - Add one line to the [change index](NUMENOR.md#change-index) with the PR title and a short description of the change.
