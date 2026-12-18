@@ -206,7 +206,6 @@
     "**/*.d.ts",
     "**/sdk.gen.ts",
     "packages/core/src/provider-packages.generated.ts",
-    "packages/cli-rs/**",
     ".agent/**",
     ".agents/**",
     ".claude/**",
