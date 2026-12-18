@@ -5,6 +5,7 @@
 The `numenor-check` workflow runs on GitHub-hosted Ubuntu runners for every pull request that is not a draft, including stacked pull requests. Marking a draft ready for review starts a run. A new push cancels the previous run for that pull request.
 
 - **chore: check Numenor pull requests on GitHub runners** — Added linting, TypeScript checks and linting for changed GUI files.
+- **chore: run affected unit tests on Numenor pull requests** — Added a Linux job that runs affected unit tests with a 20-minute timeout.
 
 ## Simplified UI
 
