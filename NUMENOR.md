@@ -13,6 +13,12 @@ Vite reads `VITE_NUMENOR_UI` at startup or build time. The desktop and web apps 
 
 Use `simplifiedUI` from [the Numenor runtime module](packages/app/src/runtime/numenor.ts) to gate presentation changes.
 
+## Syncing with upstream
+
+This fork ships only the desktop app, so upstream material it does not ship is deleted here. Upstream keeps changing those paths: a sync stops on each deleted file upstream edited, and brings back each file upstream added. After every sync, delete every path listed below again with `git rm -r --ignore-unmatch <path>`.
+
+- **refactor: remove the VS Code extension** — `sdks/`: upstream's extension that opened or focused an opencode terminal in VS Code and inserted file references into it.
+
 ## Change index
 
 Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD` to read the rationale and patch for the commit that stopped the rebase.
