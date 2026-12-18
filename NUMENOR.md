@@ -23,6 +23,7 @@ This fork ships only the desktop app, so upstream material it does not ship is d
 - **refactor: remove the Nix packaging** — `flake.nix`, `flake.lock`, `nix/`, `.github/nix-hashes/` and the workflows `check-nix.yml`, `bot-nix-hashes.yml` and `check-bot-scope.yml`: upstream's Nix packages and development shells for the CLI and desktop app, and the bot that kept their dependency hashes current.
 - **refactor: remove the terminal daemon source** — `packages/process-daemon/`, `.github/actions/prefetch-ghostty/`, `.github/release/publish-process-daemon.sh` and the workflows `check-process-daemon.yml` and `release-process-daemon.yml`: the Rust source of the `@opencode/pty` terminal daemon and the automation that built and published it. The app uses the published npm package.
 - **refactor: remove the optional plugins** — `packages/plugins/`: a Figma integration and three artifact-storage plugins for Cloudflare, S3 and Vercel, which users installed from git and the app never bundled.
+- **refactor: remove upstream's hosted services** — `services/`, the workflows `deploy.yml`, `deploy-site.yml`, `deploy-files.yml`, `deploy-update.yml` and `check-docs.yml`, and in `.github/release/` the `deploy-*.sh` scripts, `cf/`, `wrangler/` and `targets/`: the opencode.ai website and docs, the update-feed and file-download workers, the statistics site and the legacy share host, with their Cloudflare deploys.
 
 ## Change index
 
