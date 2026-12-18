@@ -207,7 +207,6 @@
     "**/sdk.gen.ts",
     "packages/core/src/provider-packages.generated.ts",
     "packages/cli-rs/**",
-    "packages/plugins/figma/skills/**",
     ".agent/**",
     ".agents/**",
     ".claude/**",

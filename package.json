@@ -36,7 +36,6 @@
   "workspaces": {
     "packages": [
       "packages/*",
-      "packages/plugins/*",
       "services/*",
       "packages/data/*"
     ],
