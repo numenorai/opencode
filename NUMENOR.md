@@ -54,6 +54,7 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(desktop): update from the borb server per client** — Pointed packaged builds' update feed at `$NUMENOR_UPDATE_URL/<client>/<feed>/`, with the client from `VITE_NUMENOR_CLIENT` (`default` when unset); `script/pack.ts` fails unless both `NUMENOR_UPDATE_URL` and `VITE_NUMENOR_CLIENT` are set.
 - **feat(app): send feedback to help@numenor.ai** — Pointed the default feedback link, used by Settings, the home screen, the titlebar and the error page, at `mailto:help@numenor.ai`.
 - **feat(desktop): point the Help menu at Numenor support** — Removed the Documentation, Support Forum and Report a Bug items. Share Feedback opens the same feedback link as the in-app buttons, per client, through the client alias now applied to the Electron main build.
+- **feat(app): remove the links to OpenCode's docs from Settings** — Removed the themes "Learn more" link from Appearance and the "Add skills" links from the global and project Skills lists, which opened opencode.ai's documentation.
 - **feat(plugin): register file editors by extension**. Plugins can render a workspace file in its native tab and load its contents. The app checks metadata with HEAD to avoid a second download.
 - **feat(app): keep file editors mounted across tab switches**. Switching files preserves editor state. Editors receive a visibility flag when covered or hidden.
 - **feat(plugin): open files in the native panel**. Plugins can open a file tab directly, select an existing tab or append one in the background.
