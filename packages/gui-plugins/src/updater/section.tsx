@@ -36,22 +36,24 @@ export default function UpdatesSection(props: {
 
   return (
     <ui.SettingsSection title={ctx.t("section.title")}>
-      <ui.SettingsRow
-        id="settings-release-notes"
-        title={ctx.t("releaseNotes.title")}
-        description={ctx.t("releaseNotes.description")}
-      >
-        <ui.Switch
-          label={ctx.t("releaseNotes.title")}
-          hideLabel
-          checked={releaseNotes.value.enabled}
-          onChange={(checked) =>
-            releaseNotes.update((draft) => {
-              draft.enabled = checked
-            })
-          }
-        />
-      </ui.SettingsRow>
+      <Show when={import.meta.env.VITE_NUMENOR_CHANGELOG_URL}>
+        <ui.SettingsRow
+          id="settings-release-notes"
+          title={ctx.t("releaseNotes.title")}
+          description={ctx.t("releaseNotes.description")}
+        >
+          <ui.Switch
+            label={ctx.t("releaseNotes.title")}
+            hideLabel
+            checked={releaseNotes.value.enabled}
+            onChange={(checked) =>
+              releaseNotes.update((draft) => {
+                draft.enabled = checked
+              })
+            }
+          />
+        </ui.SettingsRow>
+      </Show>
 
       <Show when={preferences}>
         {(client) => (

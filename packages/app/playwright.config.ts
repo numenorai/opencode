@@ -51,6 +51,7 @@ export default defineConfig({
         timeout: 120_000,
         env: {
           VITE_OPENCODE_TEST_FIXTURES: "1",
+          VITE_NUMENOR_CHANGELOG_URL: `http://${serverHost}:${serverPort}/changelog.json`,
           VITE_OPENCODE_SERVER_HOST: serverHost,
           VITE_OPENCODE_SERVER_PORT: serverPort,
         },
