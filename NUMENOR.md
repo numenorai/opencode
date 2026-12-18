@@ -28,6 +28,7 @@ This fork ships only the desktop app, so upstream material it does not ship is d
 - **refactor(ui): remove the website's favicon component and social images** — `packages/ui/src/components/favicon.tsx` and `favicon.lab.tsx`, `packages/ui/src/assets/images/social-share-zen.png` with its link in `packages/app/public/`, and `social-share-black.png`: a head-tag component and two social preview images whose last user was upstream's website.
 - **refactor: remove the Rust mirror of the AI library** — `packages/ai-rs/` and the workflows `check-ai-rs.yml` and `release-ai-rs.yml`: `opencode-ai`, a Rust crate that mirrored `packages/ai`, with its checks and crates.io release.
 - **refactor: remove the Rust CLI** — `packages/cli-rs/`, the workflows `check-cli-rs.yml` and `release-cli-rs.yml`, and in `.github/release/` the scripts `plan-native.sh`, `publish-native.sh` and `sign-native-macos.sh`: upstream's Rust rewrite of the terminal client, with its checks and native release. The app ships the TypeScript CLI.
+- **refactor(ui): remove the OpenCode social preview image** — `packages/ui/src/assets/images/social-share.png` with its link in `packages/app/public/`, and the `og:image` and `twitter:image` tags in the app and desktop `index.html`: upstream's "opencode" banner for link previews, which the desktop app never shows.
 
 ## Change index
 
