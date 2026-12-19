@@ -16,7 +16,7 @@ import { ModelTooltip } from "./tooltip"
 
 type ModelState = ModelSelection
 
-const featuredProviders = ["opencode", "openai", "anthropic", "google", "github-copilot"]
+const featuredProviders = ["openai", "anthropic", "google", "github-copilot"]
 
 const displayModelName = (name: string) => name.replace(/\s+(?:\(free\)|free)$/i, "")
 
@@ -92,7 +92,11 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
       <DialogBody class="min-h-0 gap-0">
         <MenuScroll viewportClass="px-2 pb-2">
           <div ref={listEl} class="flex min-h-0 flex-col">
-            <div data-section="free-models" class="flex w-full flex-col items-start pb-3">
+            <div
+              data-section="free-models"
+              class="flex w-full flex-col items-start pb-3"
+              hidden={freeModels().length === 0}
+            >
               <div class="flex h-8 w-full flex-none select-none flex-row items-center px-3 pb-2">
                 <div class="flex h-5 items-center text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-muted [font-family:var(--v2-font-family-sans)] [font-variant-numeric:tabular-nums] [font-variation-settings:'slnt'_0]">
                   {language.t("dialog.model.unpaid.freeModels.title")}
