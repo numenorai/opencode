@@ -1,3 +1,5 @@
+import { protocolScheme } from "@opencode/app/brand"
+
 // `opencode://console/authorized?window=<id>` brings back the window that started a Console sign-in. Main handles it
 // itself; every other `opencode://` link goes to the app (`packages/app/src/shell/deep-links/machine.ts`).
 
@@ -16,7 +18,7 @@ function parseDeepLink(value: string) {
   if (!URL.canParse(value)) return
   const url = new URL(value)
 
-  if (url.protocol !== "opencode:") return
+  if (url.protocol !== `${protocolScheme}:` && url.protocol !== "opencode:") return
 
   return url
 }

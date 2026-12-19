@@ -1,3 +1,5 @@
+import { protocolScheme } from "@/runtime/numenor-brand"
+
 // `opencode://` links opened with the desktop app:
 // - `open-project?directory=<folder>` opens the folder as a project on the app's own server, in a new session.
 // - `new-session?directory=<folder>&prompt=<text>` does the same with the prompt typed in, not sent.
@@ -108,7 +110,7 @@ export function parseDeepLink(value: string): DeepLink | undefined {
   if (!URL.canParse(value)) return
   const url = new URL(value)
 
-  if (url.protocol !== "opencode:") return
+  if (url.protocol !== `${protocolScheme}:` && url.protocol !== "opencode:") return
 
   if (url.hostname === "session") return parseSessionLink(url)
   const directory = url.searchParams.get("directory")

@@ -22,7 +22,8 @@ export const devBundleName = "Dax-Opencode-Dev"
 
 export const localAppUserModelID = "ai.numenor.dax.local"
 
-export const protocolScheme = "opencode"
+// Parsers also accept opencode:// for compatibility with previously shared links.
+export const protocolScheme = "dax"
 
 export const rpmPackageNames = {
   dev: "opencode-dev",

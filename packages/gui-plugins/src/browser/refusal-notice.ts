@@ -5,7 +5,7 @@ const apps: readonly string[] = ["mailto", "tel", "sms", "facetime", "slack", "m
 // Editors can act on a project or remote host, not just show a document. A conversation can offer to copy these.
 const pageOnly: readonly string[] = ["vscode", "vscode-insiders", "cursor", "zed", "jetbrains"]
 
-const denied: readonly string[] = ["http", "https", "file", "javascript", "data", "vbscript", "chrome", "chrome-extension", "oc", "oc-preview", "workspace", "about", "blob", "filesystem", "shell", "ms-msdt", "search-ms", "ms-officecmd"]
+const denied: readonly string[] = ["http", "https", "file", "javascript", "data", "vbscript", "chrome", "chrome-extension", "oc", "oc-preview", "dax", "workspace", "about", "blob", "filesystem", "shell", "ms-msdt", "search-ms", "ms-officecmd"]
 
 /** Validates the ORIGINAL target; never trim away a bad character or accept a parser-repaired scheme. */
 export function externalTarget(value: string, source: "conversation" | "page" = "page") {
