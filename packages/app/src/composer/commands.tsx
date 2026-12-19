@@ -115,6 +115,15 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
     void dialog.show(() => <DialogSelectModel model={model} />)
   }
 
+  const connected = () =>
+    data.location.integration
+      .list(workspace().ref)
+      ?.some(
+        (item) =>
+          (item.id === "opencode" || item.id === "opencode-go") &&
+          item.connections.some((connection) => connection.type === "env" || connection.method !== "external"),
+      )
+
   const viewUsage = async () => {
     const { DialogUsage } = await import("@/usage/dialog")
     const current = model.current()
@@ -134,7 +143,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
     ))
   }
 
-  command.register("composer", () => [
+  const commands = () => [
     modelCommand({
       id: "model.choose",
       title: language.t("command.model.choose"),
@@ -240,5 +249,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       disabled: !local.agent.visible(),
       onSelect: () => local.agent.move(-1),
     }),
-  ])
+  ]
+
+  command.register("composer", () => commands().filter((item) => item.id !== "usage.view" || connected()))
 }

@@ -1,6 +1,7 @@
 import type { SessionMessageAssistant } from "@opencode/client/promise"
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { NO_PROVIDER, SERVER, T0, expectPath, holdRoute, pageMessagesFrom, provider, sessionHref } from "../utils/app"
+import { consoleSignIn } from "../utils/console"
 import { mockWorkspace, openDraft, openSession } from "../utils/workspace"
 import { mockPluginsActivating, type MockServerConfig } from "../utils/mock-server"
 
@@ -1964,7 +1965,6 @@ test("lists slash commands in their built-in order", async ({ page }) => {
     "/terminal",
     "/mcp",
     "/model",
-    "/usage",
     "/connect",
     "/reload",
     "/agent",
@@ -1973,7 +1973,11 @@ test("lists slash commands in their built-in order", async ({ page }) => {
 })
 
 test("/usage opens the Usage dialog", async ({ page }) => {
-  const { editor } = await openSession(page, { name: "ComposerUsage", provider: NO_PROVIDER })
+  const { editor } = await openSession(page, {
+    name: "ComposerUsage",
+    provider: NO_PROVIDER,
+    integrations: [consoleSignIn],
+  })
 
   await editor.fill("/usage")
   await expect(page.locator('[data-suggestion-id="usage.view"]')).toHaveAttribute("data-active", "")
