@@ -71,6 +71,10 @@ Entries are grouped by area, so add each new PR summary to the matching section.
 - **feat(app): remove the Browse and Hex tips** — Removed the two tip toasts that advertised upstream's browser extension and Anomaly's Hex app, with the installed-app check only the Hex tip used. The tip queue stays, with no tips in it.
 - **feat(app): remove the provider tip** — Removed the "Connect to 75+ providers…" line from the bottom of the home and new-session screens in both UI modes, and deleted `providers/connect/tip.tsx` with its mounts and tests. The Connect provider dialog stays reachable from the model picker and `/connect`.
 
+### OpenCode services
+
+- **feat(app): hide OpenCode and Go from the provider lists** — Hid OpenCode and OpenCode Go in Connect and Settings in both UI modes unless already connected.
+
 ### Help and feedback
 
 - **feat(app): select per-client values at build time** — Added a client file for per-client values, starting with the feedback link, selected by `VITE_NUMENOR_CLIENT`.
