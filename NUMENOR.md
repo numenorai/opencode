@@ -69,3 +69,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 ### Background server
 
 - **feat(desktop): turn off OpenCode's free models** — Started the bundled server with `OPENCODE_DISABLE_FREE_MODELS=1`, so with no provider connected Dax no longer sends prompts to OpenCode's free models on opencode.ai.
+- **feat(desktop): stop fetching the model catalog from OpenCode** — Started the bundled server with `OPENCODE_DISABLE_MODELS_FETCH=1`, so it uses the model catalog bundled at build time and no longer contacts models.opencode.ai at start and every 5 minutes.
