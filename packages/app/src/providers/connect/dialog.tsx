@@ -24,6 +24,7 @@ import {
 import { createStore } from "solid-js/store"
 import { useParams } from "@solidjs/router"
 import { useLanguage } from "@/runtime/i18n/language"
+import { hiddenProvider } from "@/runtime/numenor-providers"
 import { ExternalLink } from "@/runtime/platform/external-link"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useServerSDK } from "@/runtime/server/client"
@@ -318,6 +319,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
       .list()
       .filter((row) => row.metadata?.source !== "mcp")
       .filter((row) => row.id !== "opencode-go" || row.connections.some((item) => item.type === "credential"))
+      .filter((row) => !hiddenProvider(row.id, row.connections.length > 0))
       .filter((row) => !query || `${row.id} ${row.name}`.toLowerCase().includes(query))
   })
 
