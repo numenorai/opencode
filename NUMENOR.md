@@ -70,3 +70,7 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 
 - **feat(desktop): turn off OpenCode's free models** — Started the bundled server with `OPENCODE_DISABLE_FREE_MODELS=1`, so with no provider connected Dax no longer sends prompts to OpenCode's free models on opencode.ai.
 - **feat(desktop): stop fetching the model catalog from OpenCode** — Started the bundled server with `OPENCODE_DISABLE_MODELS_FETCH=1`, so it uses the model catalog bundled at build time and no longer contacts models.opencode.ai at start and every 5 minutes.
+
+### Building
+
+- **feat(desktop): require a locally built CLI for desktop builds** — `script/build.ts` fails on every channel when `packages/cli/dist` has no CLI for the target, instead of bundling upstream's published dev or beta CLI from npm. `bun dev --download-server <version>` still downloads on request.
