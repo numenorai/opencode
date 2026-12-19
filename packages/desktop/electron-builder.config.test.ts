@@ -6,6 +6,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import type { Configuration } from "electron-builder"
+import { appIDs } from "@opencode/app/brand"
 import { getConfig } from "./electron-builder.config"
 import { CLI_BINARIES, nodePtyPackage } from "./script/utils"
 import { verifyPreviewBinding } from "./script/preview-binding"
@@ -14,9 +15,9 @@ import { verifyPreviewBinding } from "./script/preview-binding"
 const { FileMatcher } = createRequire(import.meta.resolve("electron-builder"))("app-builder-lib/out/fileMatcher")
 
 const channels = [
-  { channel: "dev", appId: "ai.opencode.desktop.dev", feed: "dev" },
-  { channel: "beta", appId: "ai.opencode.desktop.beta", feed: "beta" },
-  { channel: "prod", appId: "ai.opencode.desktop", feed: "latest" },
+  { channel: "dev", appId: appIDs.dev, feed: "dev" },
+  { channel: "beta", appId: appIDs.beta, feed: "beta" },
+  { channel: "prod", appId: appIDs.prod, feed: "latest" },
 ] as const
 
 function load(channel: string, target?: string): Configuration {

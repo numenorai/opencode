@@ -11,16 +11,16 @@ export const appNames = {
 
 // Unpackaged runs (`local`) share the dev channel's ID so they reuse its profile directory.
 export const appIDs = {
-  local: "ai.opencode.desktop.dev",
-  dev: "ai.opencode.desktop.dev",
-  beta: "ai.opencode.desktop.beta",
-  prod: "ai.opencode.desktop",
+  local: "ai.numenor.dax.dev",
+  dev: "ai.numenor.dax.dev",
+  beta: "ai.numenor.dax.beta",
+  prod: "ai.numenor.dax",
 }
 
 // The macOS bundle `bun run dev:desktop` runs; its Dock name comes from the bundle, not `appNames.local`.
 export const devBundleName = "Dax-Opencode-Dev"
 
-export const localAppUserModelID = "ai.opencode.desktop.local"
+export const localAppUserModelID = "ai.numenor.dax.local"
 
 export const protocolScheme = "opencode"
 

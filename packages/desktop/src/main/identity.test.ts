@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { appIDs, localAppUserModelID } from "@opencode/app/brand"
 import { isCollidingDevShortcut, resolveIdentity } from "./identity"
 
 test.each([
@@ -6,36 +7,36 @@ test.each([
     channel: "dev",
     packaged: true,
     appName: "Dax Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.dev",
+    appID: appIDs.dev,
+    appUserModelID: appIDs.dev,
   },
   {
     channel: "beta",
     packaged: true,
     appName: "Dax Beta",
-    appID: "ai.opencode.desktop.beta",
-    appUserModelID: "ai.opencode.desktop.beta",
+    appID: appIDs.beta,
+    appUserModelID: appIDs.beta,
   },
   {
     channel: "prod",
     packaged: true,
     appName: "Dax",
-    appID: "ai.opencode.desktop",
-    appUserModelID: "ai.opencode.desktop",
+    appID: appIDs.prod,
+    appUserModelID: appIDs.prod,
   },
   {
     channel: "local",
     packaged: false,
     appName: "Dax Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.local",
+    appID: appIDs.local,
+    appUserModelID: localAppUserModelID,
   },
   {
     channel: "dev",
     packaged: false,
     appName: "Dax Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.local",
+    appID: appIDs.dev,
+    appUserModelID: localAppUserModelID,
   },
 ] as const)(
   "identity for $channel (packaged=$packaged) isolates unpackaged AUMID from installed channels",
