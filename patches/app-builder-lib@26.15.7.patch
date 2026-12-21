@@ -1,3 +1,16 @@
+diff --git a/out/appInfo.js b/out/appInfo.js
+index d159c175639b2fa6755372b364155837511feae3..126127a77627b0a8acb48f2f41f2a75eea6530b0 100644
+--- a/out/appInfo.js
++++ b/out/appInfo.js
+@@ -124,7 +124,7 @@ class AppInfo {
+         return (0, filename_1.sanitizeFileName)(this.name);
+     }
+     get updaterCacheDirName() {
+-        return this.sanitizedName.toLowerCase() + "-updater";
++        return this.id + "-updater";
+     }
+     get copyright() {
+         const copyright = this.info.config.copyright;
 diff --git a/templates/nsis/include/extractAppPackage.nsh b/templates/nsis/include/extractAppPackage.nsh
 index f5470bf52e923dc47266cea4684c76ef78ced451..ba5a7d92434351a7c7bea660c393288a1b9a88d7 100644
 --- a/templates/nsis/include/extractAppPackage.nsh
