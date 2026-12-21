@@ -51,6 +51,7 @@ Entries are grouped by area, so add each new PR summary to the matching section.
 - **feat(app): name the app Dax in the voice prompts** — The two voice assistant prompts take the app name from the brand file, so the assistant no longer introduces itself as OpenCode's. Dax does not ship voice yet, so this is future-proofing.
 - **feat(desktop): name exported log archives after Dax** — Export Logs writes `dax-debug-<stamp>.zip` to Downloads, taking the name from the brand file, in place of `opencode-debug-<stamp>.zip`.
 - **feat(desktop): give Dax its own app IDs** — Changed the app IDs to `ai.numenor.dax`, `ai.numenor.dax.beta` and `ai.numenor.dax.dev`, so Dax no longer shares a profile folder or single-instance lock with OpenCode Desktop, and gave unpackaged Windows runs the AppUserModelID `ai.numenor.dax.local`.
+- **feat(desktop): open dax:// links** — Registered `dax://` as the app's link scheme. The link parsers still accept `opencode://`, and the browser pane refuses to hand `dax:` links to the OS, as it does for `opencode:`.
 
 ### Theme, icons and wordmark
 
