@@ -71,11 +71,11 @@ if (!app && os === "win") {
 // electron-updater reads its feed from that file, so write the one those targets would: every publish option, as JSON
 // scalars are valid YAML.
 async function writeUpdateConfig(resources: string) {
-  const name: string = (await Bun.file("package.json").json()).name
+  const build = getConfig()
 
   const config = {
-    ...getConfig().publish,
-    updaterCacheDirName: `${name.replace(/[/\\:*?"<>|]/g, "").toLowerCase()}-updater`,
+    ...build.publish,
+    updaterCacheDirName: `${build.appId}-updater`,
   }
 
   await Bun.write(

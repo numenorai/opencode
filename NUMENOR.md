@@ -65,3 +65,4 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **refactor(ui): remove the unused bundled themes** — Deleted the 46 upstream colour themes the app no longer loads, with their swatch table entries and test assertions; `dax.json` and `oc-2.json` remain.
 - **refactor(app): remove the new-session wordmark game** — Deleted the pin-board and brick-breaker game behind the old grabbable wordmark, with its tests and Lab page, and its wiring in the new-session view; the static Dax wordmark already made it unreachable.
 - **refactor(ui): remove the unused Logo component** — Deleted the OpenCode wordmark SVG component, which lost its last user with the wordmark game; `Mark` and `Splash` are unchanged.
+- **feat(desktop): give Dax its own update cache folder** — Use the app ID for pending downloads and cached Windows installers so each channel has a separate folder.
