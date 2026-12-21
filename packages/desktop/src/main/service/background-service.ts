@@ -7,6 +7,7 @@ import { emitIpcEvent } from "../ipc-events"
 import { ApplicationLifecycle } from "../lifecycle"
 import { endsApp } from "../lifecycle/machine"
 import { Shutdown } from "../lifecycle/shutdown"
+import { numenorServerPort } from "../numenor-server-env"
 import { getRendererWindows } from "../windows"
 import { BackgroundServiceMachine } from "./background-service-machine"
 import { cleanStages } from "./cli-stages"
@@ -83,6 +84,7 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
       ServiceOptions.ensure({
         ...setup,
         version,
+        port: numenorServerPort,
         onStart: (reason, previousVersion) =>
           runFork(
             Effect.logInfo("v2 CLI background service starting", {
