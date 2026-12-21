@@ -211,7 +211,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
     providerCommand({
       id: "provider.connect",
       title: language.t("command.provider.connect"),
-      description: language.t("command.provider.connect.description"),
+      description: language.t("dialog.provider.description"),
       slash: "connect",
       onSelect: connectProvider,
     }),
