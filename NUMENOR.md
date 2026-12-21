@@ -76,6 +76,7 @@ Entries are grouped by area, so add each new PR summary to the matching section.
 - **feat(app): hide OpenCode and Go from the provider lists** — Hid OpenCode and OpenCode Go in Connect and Settings in both UI modes unless already connected.
 - **feat(app): stop featuring OpenCode in the model dialog** — Removed OpenCode from featured providers and hid the free models section when empty.
 - **feat(app): offer /usage only with an OpenCode connection** — Both UI modes show `/usage` only when OpenCode or OpenCode Go is connected by API key or Console sign-in.
+- **feat(app): stop offering OpenCode sign-in in /connect** — `/connect` reuses the Connect dialog's description, which names Dax, in place of "Sign in to OpenCode or connect another model provider".
 
 ### Help and feedback
 
