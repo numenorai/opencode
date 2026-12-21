@@ -72,7 +72,7 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **feat(desktop): stop fetching the model catalog from OpenCode** — Started the bundled server with `OPENCODE_DISABLE_MODELS_FETCH=1`, so it uses the model catalog bundled at build time and no longer contacts models.opencode.ai at start and every 5 minutes.
 - **feat(util): read the state folder name from OPENCODE_DIR_NAME** — Global paths, service discovery, the saved service settings and log export use `OPENCODE_DIR_NAME` as the folder name when it is set and not empty, and `opencode` otherwise.
 - **feat(desktop): let the background service take a port** — `ServiceOptions.ensure` takes an optional port and passes it as `--port` to a non-isolated service; the isolated dev server keeps its fixed port.
-- **feat(desktop): run Dax's server in its own folders and port** — Started the bundled server with `OPENCODE_DIR_NAME=dax` and on port 31244, so Dax keeps its sessions, providers and settings under `dax` folders and no longer shares or replaces OpenCode's server. Existing Dax data under `opencode` folders is not migrated.
+- **feat(desktop): run Dax's server in its own folders and port** — Started the bundled server with `OPENCODE_DIR_NAME=dax-desktop` and on port 31244, so Dax keeps its sessions, providers and settings under `dax-desktop` folders and no longer shares or replaces OpenCode's server. Existing Dax data under `opencode` folders is not migrated.
 
 ### Building
 
