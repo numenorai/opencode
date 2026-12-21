@@ -26,9 +26,9 @@ export const localAppUserModelID = "ai.numenor.dax.local"
 export const protocolScheme = "dax"
 
 export const rpmPackageNames = {
-  dev: "opencode-dev",
-  beta: "opencode-beta",
-  prod: "opencode",
+  dev: "dax-dev",
+  beta: "dax-beta",
+  prod: "dax",
 }
 
-export const artifactPrefix = "opencode-desktop"
+export const artifactPrefix = "dax-desktop"
