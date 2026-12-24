@@ -8,6 +8,7 @@ The `numenor-check` workflow runs on GitHub-hosted Ubuntu runners for every pull
 - **chore: run affected unit tests on Numenor pull requests** — Added a Linux job that runs affected unit tests with a 20-minute timeout.
 - **docs: record the workflows disabled on the fork** — Recorded that `check-test`, `triage-contributor` and `triage-pr-standards` are disabled in the repository's Actions settings because they cannot run on the fork. They stay disabled across upstream syncs unless someone re-enables them.
 - **chore: make the Numenor team owner of .github** — Assigned `/.github/` to `@numenorai/open-source-managers` in CODEOWNERS.
+- **refactor: remove the issue templates** — Removed the bug report and feature request forms and the issue chooser configuration.
 
 ## Simplified UI
 
