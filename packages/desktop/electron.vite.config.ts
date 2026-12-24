@@ -1,5 +1,7 @@
 import { defineConfig } from "electron-vite"
+import { fileURLToPath } from "node:url"
 import type { Plugin } from "vite"
+import { numenorClientAlias } from "../app/vite.numenor.js"
 import { pickerPlugin } from "./script/picker"
 import { nodePtyPackage } from "./script/utils"
 
@@ -40,6 +42,10 @@ export default defineConfig(({ command }) => {
   return {
     main: {
       resolve: {
+        alias: {
+          ...numenorClientAlias(),
+          "@": fileURLToPath(new URL("../app/src", import.meta.url)),
+        },
         dedupe: ["effect"],
       },
       define: {
