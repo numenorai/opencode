@@ -12,6 +12,7 @@ export function ensure(input: {
   readonly file?: string
   readonly version?: string
   readonly isolated: boolean
+  readonly port?: number
   readonly env?: Readonly<Record<string, string>>
   readonly onStart: EnsureOptions["onStart"]
 }): EnsureOptions {
@@ -28,6 +29,8 @@ export function ensure(input: {
       "serve",
       "--service",
       ...(input.isolated ? ["--hostname", "0.0.0.0", "--port", String(0x0c0c)] : []),
+      // The default port comes from the channel, so a client with its own OPENCODE_DIR_NAME needs its own port too.
+      ...(!input.isolated && input.port !== undefined ? ["--port", String(input.port)] : []),
     ],
     onStart: input.onStart,
   }
