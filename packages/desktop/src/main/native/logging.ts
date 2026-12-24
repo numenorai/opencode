@@ -349,8 +349,9 @@ function manifest(path: Path.Path, netLogPath: string | undefined) {
 
 function serverLogRoots(path: Path.Path) {
   const xdgData = process.env.XDG_DATA_HOME || path.join(homedir(), ".local", "share")
+  const name = process.env.OPENCODE_DIR_NAME || "opencode"
 
-  return [...new Set([path.join(xdgData, "opencode", "log"), path.join(app.getPath("userData"), "opencode", "log")])]
+  return [...new Set([path.join(xdgData, name, "log"), path.join(app.getPath("userData"), name, "log")])]
 }
 
 type Entry = { name: string; path: string; offset: number } | { name: string; data: Uint8Array }
