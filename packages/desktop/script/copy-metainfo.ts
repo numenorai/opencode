@@ -1,4 +1,4 @@
-import { appIDs, appNames } from "@opencode/app/brand"
+import { appIDs, appName, appNames } from "@opencode/app/brand"
 import { resolveChannel } from "./utils"
 
 const arg = process.argv[2]
@@ -9,7 +9,7 @@ const appId = appIDs[channel]
 
 const productName = appNames[channel]
 
-const summary = `Open source AI coding agent${channel !== "prod" ? ` (${channel})` : ""}`
+const summary = `${appName} by Numenor${channel !== "prod" ? ` (${channel})` : ""}`
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
@@ -21,8 +21,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <name>${productName}</name>
   <summary>${summary}</summary>
 
-  <developer id="ly.anoma">
-    <name>Anomaly Innovations Inc.</name>
+  <developer id="ai.numenor">
+    <name>Numenor, Inc.</name>
   </developer>
 
   <description>
@@ -35,15 +35,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <content_rating type="oars-1.1" />
 
-  <url type="bugtracker">https://github.com/anomalyco/opencode/issues</url>
-  <url type="homepage">https://opencode.ai</url>
-  <url type="vcs-browser">https://github.com/anomalyco/opencode</url>
-
-  <screenshots>
-    <screenshot type="default">
-      <image>https://raw.githubusercontent.com/anomalyco/opencode/b75d4d1c5ec449585d515c756fc81f080a157a9a/packages/web/src/assets/lander/screenshot.png</image>
-    </screenshot>
-  </screenshots>
+  <url type="homepage">https://numenor.ai</url>
+  <url type="vcs-browser">https://github.com/numenorai/opencode</url>
 </component>
 `
 
