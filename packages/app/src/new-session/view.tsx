@@ -76,7 +76,7 @@ export function NewSessionView(props: {
         />
         <div class="absolute inset-x-0 top-[25.375%] flex justify-center px-6">
           <div class={NEW_SESSION_CONTENT_WIDTH}>
-            <DaxWordmark class="pointer-events-none mx-auto block w-4/5 max-w-[576px] text-icon-base opacity-[0.16]" />
+            <DaxWordmark class="pointer-events-none mx-auto block w-4/5 max-w-[576px] text-icon-base opacity-[0.90]" />
             <div class="mt-8 flex flex-col gap-3">
               <div class="flex flex-col gap-1">
                 <div class="relative z-10">
