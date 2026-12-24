@@ -1,0 +1,22 @@
+.numenor-squiggle {
+  animation: numenor-squiggle-reveal 0.6s linear both;
+}
+
+[data-drawing="pending"] .numenor-squiggle {
+  animation-play-state: paused;
+}
+
+@keyframes numenor-squiggle-reveal {
+  from {
+    clip-path: inset(0 100% 0 0) fill-box;
+  }
+  to {
+    clip-path: inset(0) fill-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .numenor-squiggle {
+    animation: none;
+  }
+}
