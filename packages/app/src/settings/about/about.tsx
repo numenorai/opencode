@@ -106,14 +106,16 @@ export function SettingsAbout(props: { active: boolean }) {
       <DaxWordmark class="settings-about-wordmark" />
 
       <p class="settings-about-faint">
-        <ExternalLink href="https://opencode.ai">
+        <ExternalLink href="https://numenor.ai">
           <bdi dir="ltr">{language.t("settings.about.website")}</bdi>
         </ExternalLink>
       </p>
 
       <div class="settings-about-details">
         <p>{language.t("settings.about.description")}</p>
-        <p>{language.t("settings.about.trademark")}</p>
+        <p>
+          Based on <ExternalLink href="https://github.com/anomalyco/opencode">OpenCode</ExternalLink>
+        </p>
         <p>{language.t("settings.about.typeset")}</p>
         <p>
           <button type="button" class="settings-about-link" onClick={() => void showNotices()}>
@@ -122,7 +124,6 @@ export function SettingsAbout(props: { active: boolean }) {
         </p>
       </div>
 
-      <p>{language.t("settings.about.tagline")}</p>
       <img class="settings-about-legal" src={legal} alt="" />
       <div class="settings-about-copyright">
         <p>{language.t("settings.about.copyright")}</p>

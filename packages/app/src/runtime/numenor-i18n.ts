@@ -30,6 +30,8 @@ const appKeys = [
   "project.settings.extensions.empty.plugins.description",
   "project.settings.extensions.empty.skills.description",
   "settings.about.description",
+  "settings.about.copyright",
+  "settings.about.website",
   "settings.about.notices.description",
   "settings.general.row.language.description",
   "settings.general.row.colorScheme.description",
@@ -50,6 +52,8 @@ const appKeySet: ReadonlySet<string> = new Set(appKeys)
 const fixedMessages = new Map([
   ["desktop.menu.app", appName],
   ["settings.about.description", `${appName} by Numenor`],
+  ["settings.about.copyright", "© Numenor, Inc."],
+  ["settings.about.website", "numenor.ai"],
 ])
 
 // Every locale writes the name in Latin script, including attached forms such as "OpenCode-Menü" and "OpenCodeが".
