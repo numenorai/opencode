@@ -8,6 +8,7 @@ import { debugBuild, memoryLogInterval } from "@opencode/gui-plugins/debug/optio
 import { APP_ID, APP_NAME, APP_USER_MODEL_ID, CHANNEL } from "../constants"
 import { debuggingSwitches } from "../diagnostics/options"
 import { applySmoothScrolling } from "../native/smooth-scrolling"
+import { numenorServerEnv } from "../numenor-server-env"
 
 const testOnboarding = process.env.OPENCODE_TEST_ONBOARDING === "1"
 
@@ -22,6 +23,8 @@ export function configureApplication() {
   } catch {}
 
   process.env.OPENCODE_DISABLE_EMBEDDED_WEB_UI = "true"
+  // The startup probe looks for a running server before the shell environment loads, so set Dax's folder name first.
+  Object.assign(process.env, numenorServerEnv)
 
   app.setName(APP_NAME)
   app.setAppUserModelId(APP_USER_MODEL_ID)
