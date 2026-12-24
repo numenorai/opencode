@@ -4,10 +4,10 @@
   "version": "2.5.1",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://numenor.ai",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "Numenor, Inc.",
+    "email": "help@numenor.ai"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",
