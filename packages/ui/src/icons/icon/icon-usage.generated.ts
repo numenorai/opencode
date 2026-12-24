@@ -78,7 +78,6 @@ export const iconUsageByFile = {
   "packages/app/src/providers/connect/mcp-dialog.tsx": ["arrow-left", "check", "copy"],
   "packages/app/src/providers/connect/mcp-sign-in.tsx": ["arrow-up-right"],
   "packages/app/src/providers/connect/remote.tsx": ["server"],
-  "packages/app/src/providers/connect/tip.tsx": ["chevron-down", "close"],
   "packages/app/src/providers/models/details.tsx": [
     "check",
     "file-document",
