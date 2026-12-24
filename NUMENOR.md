@@ -36,6 +36,7 @@ Each entry summarizes one Numenor PR. During a rebase, use `git show REBASE_HEAD
 - **docs: rewrite CONTRIBUTING.md for the Numenor fork** — Documented Dax development, verification, and pull requests for this fork.
 - **docs: add Numenor pull request rules to AGENTS.md** — Said that no PR needs to reference an issue on this fork, and what to write in the issue field instead.
 - **chore: remove the unused root scripts** — Removed the `random` and `sso` scripts from `package.json`.
+- **refactor: remove upstream-only tooling from .opencode** — Removed the upstream issue and PR searches, sample skill, and plugin smoke theme.
 - **docs: document Numenor fork conventions** — Added branch, simplified UI, change tracking, and desktop dev loop guidance to [AGENTS.md](AGENTS.md).
 - **feat(app): add the Numenor simplified UI flag** — Added a shared flag controlled by `VITE_NUMENOR_UI`.
 - **feat(app): hide model controls in the simplified composer** — Hid the model, reasoning effort, and speed selectors for the single-model setup.
